@@ -184,8 +184,8 @@ export function DesignGuide() {
     "This is an editable description. Click to edit it — the textarea auto-sizes to fit the content without layout shift."
   );
   const [filters, setFilters] = useState<FilterValue[]>([
-    { key: "status", label: "Status", value: "Active" },
-    { key: "priority", label: "Priority", value: "High" },
+    { key: "status", label: "uc0c1ud0dc", value: "Active" },
+    { key: "priority", label: "uc6b0uc120uc21cuc704", value: "High" },
   ]);
 
   return (
@@ -638,7 +638,7 @@ export function DesignGuide() {
           <CollapsibleContent className="rounded-md border border-border p-3">
             <div className="space-y-2">
               <Label htmlFor="owner-filter">Owner</Label>
-              <Input id="owner-filter" placeholder="Filter by agent name" />
+              <Input id="owner-filter" placeholder="ud544ud130 by agent name" />
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -668,8 +668,8 @@ export function DesignGuide() {
               </div>
             </div>
             <SheetFooter>
-              <Button variant="outline">Cancel</Button>
-              <Button>Save</Button>
+              <Button variant="outline">취소</Button>
+              <Button>저장</Button>
             </SheetFooter>
           </SheetContent>
         </Sheet>
@@ -761,7 +761,7 @@ export function DesignGuide() {
             </CardContent>
             <CardFooter className="gap-2">
               <Button size="sm">Action</Button>
-              <Button variant="outline" size="sm">Cancel</Button>
+              <Button variant="outline" size="sm">취소</Button>
             </CardFooter>
           </Card>
         </SubSection>
@@ -897,8 +897,8 @@ export function DesignGuide() {
             size="sm"
             onClick={() =>
               setFilters([
-                { key: "status", label: "Status", value: "Active" },
-                { key: "priority", label: "Priority", value: "High" },
+                { key: "status", label: "uc0c1ud0dc", value: "Active" },
+                { key: "priority", label: "uc6b0uc120uc21cuc704", value: "High" },
               ])
             }
           >
@@ -992,7 +992,7 @@ export function DesignGuide() {
             <div className="space-y-3">
               <div>
                 <Label>Name</Label>
-                <Input placeholder="Enter a name" className="mt-1.5" />
+                <Input placeholder="a name" className="mt-1.5" />
               </div>
               <div>
                 <Label>Description</Label>
@@ -1000,8 +1000,8 @@ export function DesignGuide() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline">Cancel</Button>
-              <Button>Save</Button>
+              <Button variant="outline">취소</Button>
+              <Button>저장</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

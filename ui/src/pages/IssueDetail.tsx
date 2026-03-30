@@ -205,7 +205,7 @@ function ActorIdentity({ evt, agentMap }: { evt: ActivityEvent; agentMap: Map<st
   }
   if (evt.actorType === "system") return <Identity name="System" size="sm" />;
   if (evt.actorType === "user") return <Identity name="Board" size="sm" />;
-  return <Identity name={id || "Unknown"} size="sm" />;
+  return <Identity name={id || "uc54c uc218 uc5c6uc74c"} size="sm" />;
 }
 
 export function IssueDetail() {
@@ -292,7 +292,7 @@ export function IssueDetail() {
     [activeRun, liveRuns],
   );
   const sourceBreadcrumb = useMemo(
-    () => readIssueDetailBreadcrumb(location.state, location.search) ?? { label: "Issues", href: "/issues" },
+    () => readIssueDetailBreadcrumb(location.state, location.search) ?? { label: "uc774uc288", href: "/issues" },
     [location.state, location.search],
   );
 
@@ -397,7 +397,7 @@ export function IssueDetail() {
       options.push({ id: `agent:${agent.id}`, label: agent.name });
     }
     if (currentUserId) {
-      options.push({ id: `user:${currentUserId}`, label: "Me" });
+      options.push({ id: `user:${currentUserId}`, label: "ub098" });
     }
     return options;
   }, [agents, currentUserId]);
@@ -605,8 +605,8 @@ export function IssueDetail() {
         queryClient.setQueryData(queryKeys.issues.detail(issueId!), context.previousIssue);
       }
       pushToast({
-        title: "Comment failed",
-        body: err instanceof Error ? err.message : "Unable to post comment",
+        title: "ub313uae00 uc2e4ud328",
+        body: err instanceof Error ? err.message : "ub313uae00uc744 uac8cuc2dcud560 uc218 uc5c6uc2b5ub2c8ub2e4",
         tone: "error",
       });
     },
@@ -693,8 +693,8 @@ export function IssueDetail() {
         queryClient.setQueryData(queryKeys.issues.detail(issueId!), context.previousIssue);
       }
       pushToast({
-        title: "Comment failed",
-        body: err instanceof Error ? err.message : "Unable to post comment",
+        title: "ub313uae00 uc2e4ud328",
+        body: err instanceof Error ? err.message : "ub313uae00uc744 uac8cuc2dcud560 uc218 uc5c6uc2b5ub2c8ub2e4",
         tone: "error",
       });
     },
@@ -709,15 +709,15 @@ export function IssueDetail() {
     onSuccess: () => {
       invalidateIssue();
       pushToast({
-        title: "Interrupt requested",
-        body: "The active run is stopping so queued comments can continue next.",
+        title: "uc911ub2e8 uc694uccadub428",
+        body: "ud65cuc131 uc2e4ud589uc774 uc911ub2e8ub418uc5b4 ub300uae30 uc911uc778 ub313uae00uc774 ub2e4uc74cuc5d0 uacc4uc18dub420 uc218 uc788uc2b5ub2c8ub2e4.",
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "Interrupt failed",
-        body: err instanceof Error ? err.message : "Unable to interrupt the active run",
+        title: "uc911ub2e8 uc2e4ud328",
+        body: err instanceof Error ? err.message : "ud65cuc131 uc2e4ud589uc744 uc911ub2e8ud560 uc218 uc5c6uc2b5ub2c8ub2e4",
         tone: "error",
       });
     },
@@ -734,7 +734,7 @@ export function IssueDetail() {
       invalidateIssue();
     },
     onError: (err) => {
-      setAttachmentError(err instanceof Error ? err.message : "Upload failed");
+      setAttachmentError(err instanceof Error ? err.message : "uc5c5ub85cub4dc uc2e4ud328");
     },
   });
 
@@ -770,7 +770,7 @@ export function IssueDetail() {
       invalidateIssue();
     },
     onError: (err) => {
-      setAttachmentError(err instanceof Error ? err.message : "Delete failed");
+      setAttachmentError(err instanceof Error ? err.message : "uc0aduc81c uc2e4ud328");
     },
   });
 
@@ -820,7 +820,7 @@ export function IssueDetail() {
     const md = `# ${issue.identifier}: ${title}\n\n${body}`.trimEnd();
     await navigator.clipboard.writeText(md);
     setCopied(true);
-    pushToast({ title: "Copied to clipboard", tone: "success" });
+    pushToast({ title: "ud074ub9bdubcf4ub4dcuc5d0 ubcf5uc0acub428", tone: "success" });
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -996,7 +996,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="Copy issue as markdown"
+              title="uc774uc288ub97c ub9c8ud06cub2e4uc6b4uc73cub85c ubcf5uc0ac"
             >
               {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
             </Button>
@@ -1004,7 +1004,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={() => setMobilePropsOpen(true)}
-              title="Properties"
+              title="uc18duc131"
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -1015,7 +1015,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="Copy issue as markdown"
+              title="uc774uc288ub97c ub9c8ud06cub2e4uc6b4uc73cub85c ubcf5uc0ac"
             >
               {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
             </Button>
@@ -1027,7 +1027,7 @@ export function IssueDetail() {
                 panelVisible ? "opacity-0 pointer-events-none w-0 overflow-hidden" : "opacity-100",
               )}
               onClick={() => setPanelVisible(true)}
-              title="Show properties"
+              title="uc18duc131 ubcf4uae30"
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -1069,7 +1069,7 @@ export function IssueDetail() {
           onSave={(description) => updateIssue.mutateAsync({ description })}
           as="p"
           className="text-[15px] leading-7 text-foreground"
-          placeholder="Add a description..."
+          placeholder="uc124uba85uc744 ucd94uac00ud558uc138uc694..."
           multiline
           mentions={mentionOptions}
           imageUploadHandler={async (file) => {
@@ -1177,7 +1177,7 @@ export function IssueDetail() {
                   className="text-muted-foreground hover:text-destructive"
                   onClick={() => deleteAttachment.mutate(attachment.id)}
                   disabled={deleteAttachment.isPending}
-                  title="Delete attachment"
+                  title="ucca8ubd80ud30cuc77c uc0aduc81c"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

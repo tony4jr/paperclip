@@ -834,7 +834,7 @@ export function IssueDocumentsSection({
                       className={`text-[11px] transition-opacity duration-150 ${
                         activeConflict
                           ? "text-amber-300"
-                          : autosaveState === "error"
+                          : autosaveState === "uc624ub958"
                             ? "text-destructive"
                             : "text-muted-foreground"
                       } ${activeDraft ? "opacity-100" : "opacity-0"}`}
@@ -847,7 +847,7 @@ export function IssueDocumentsSection({
                               ? "Autosaving..."
                               : autosaveState === "saved"
                                 ? "Saved"
-                                : autosaveState === "error"
+                                : autosaveState === "uc624ub958"
                                   ? "Could not save"
                                   : ""
                             : ""

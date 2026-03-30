@@ -257,7 +257,7 @@ export function ProjectWorkspaceDetail() {
   useEffect(() => {
     if (!project) return;
     setBreadcrumbs([
-      { label: "Projects", href: "/projects" },
+      { label: "ud504ub85cuc81dud2b8", href: "/projects" },
       { label: project.name, href: `/projects/${canonicalProjectRef}` },
       { label: "Workspaces", href: `/projects/${canonicalProjectRef}/workspaces` },
       { label: workspace?.name ?? routeWorkspaceId },
@@ -575,7 +575,7 @@ export function ProjectWorkspaceDetail() {
               <span className="break-all font-mono text-xs">{workspace.id}</span>
             </DetailRow>
             <DetailRow label="Local path">
-              <span className="break-all font-mono text-xs">{workspace.cwd ?? "None"}</span>
+              <span className="break-all font-mono text-xs">{workspace.cwd ?? "uc5c6uc74c"}</span>
             </DetailRow>
             <DetailRow label="Repo">
               {workspace.repoUrl && isSafeExternalUrl(workspace.repoUrl) ? (
@@ -585,9 +585,9 @@ export function ProjectWorkspaceDetail() {
                 </a>
               ) : workspace.repoUrl ? (
                 <span className="break-all font-mono text-xs">{workspace.repoUrl}</span>
-              ) : "None"}
+              ) : "uc5c6uc74c"}
             </DetailRow>
-            <DetailRow label="Default ref">{workspace.defaultRef ?? "None"}</DetailRow>
+            <DetailRow label="Default ref">{workspace.defaultRef ?? "uc5c6uc74c"}</DetailRow>
             <DetailRow label="Updated">{new Date(workspace.updatedAt).toLocaleString()}</DetailRow>
           </div>
 

@@ -96,7 +96,7 @@ export function GoalProperties({ goal, onUpdate }: GoalPropertiesProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <PropertyRow label="Status">
+        <PropertyRow label="uc0c1ud0dc">
           {onUpdate ? (
             <PickerButton
               current={goal.status}

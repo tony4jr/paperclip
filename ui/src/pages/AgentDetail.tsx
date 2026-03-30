@@ -162,10 +162,10 @@ function formatEnvForDisplay(envValue: unknown, censorUsernameInLogs: boolean): 
 }
 
 const sourceLabels: Record<string, string> = {
-  timer: "Timer",
-  assignment: "Assignment",
-  on_demand: "On-demand",
-  automation: "Automation",
+  timer: "ud0c0uc774uba38",
+  assignment: "ud560ub2f9",
+  on_demand: "uc628ub514ub9e8ub4dc",
+  automation: "uc790ub3d9ud654",
 };
 
 const LIVE_SCROLL_BOTTOM_TOLERANCE_PX = 32;
@@ -375,14 +375,14 @@ function WorkspaceOperationLogViewer({
         className="text-[11px] text-muted-foreground underline underline-offset-2 hover:text-foreground"
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? "Hide full log" : "Show full log"}
+        {open ? "uc804uccb4 ub85cuadf8 uc228uae30uae30" : "uc804uccb4 ub85cuadf8 ubcf4uae30"}
       </button>
       {open && (
         <div className="rounded-md border border-border bg-background/70 p-2">
           {isLoading && <div className="text-xs text-muted-foreground">Loading log...</div>}
           {error && (
             <div className="text-xs text-destructive">
-              {error instanceof Error ? error.message : "Failed to load workspace operation log"}
+              {error instanceof Error ? error.message : "uc6ccud06cuc2a4ud398uc774uc2a4 uc791uc5c5 ub85cuadf8 ub85cub4dc uc2e4ud328"}
             </div>
           )}
           {!isLoading && !error && chunks.length === 0 && (
@@ -482,7 +482,7 @@ function WorkspaceOperationsSection({
               )}
               {typeof metadata?.created === "boolean" && (
                 <div className="text-xs text-muted-foreground">
-                  {metadata.created ? "Created by this run" : "Reused existing workspace"}
+                  {metadata.created ? "uc774 uc2e4ud589uc5d0uc11c uc0dduc131ub428" : "uae30uc874 uc6ccud06cuc2a4ud398uc774uc2a4 uc7acuc0acuc6a9"}
                 </div>
               )}
               {operation.stderrExcerpt && operation.stderrExcerpt.trim() && (
@@ -608,7 +608,7 @@ export function AgentDetail() {
       companyId: resolvedCompanyId ?? "",
       scopeType: "agent",
       scopeId: agent?.id ?? routeAgentRef,
-      scopeName: agent?.name ?? "Agent",
+      scopeName: agent?.name ?? "uc5d0uc774uc804ud2b8",
       metric: "billed_cents",
       windowKind: "calendar_month_utc",
       amount: budgetMonthlyCents,
@@ -690,7 +690,7 @@ export function AgentDetail() {
       }
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "Action failed");
+      setActionError(err instanceof Error ? err.message : "uc791uc5c5 uc2e4ud328");
     },
   });
 
@@ -732,7 +732,7 @@ export function AgentDetail() {
       queryClient.invalidateQueries({ queryKey: queryKeys.agents.taskSessions(agentLookupRef) });
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "Failed to reset session");
+      setActionError(err instanceof Error ? err.message : "uc138uc158 ucd08uae30ud654 uc2e4ud328");
     },
   });
 
@@ -748,13 +748,13 @@ export function AgentDetail() {
       }
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "Failed to update permissions");
+      setActionError(err instanceof Error ? err.message : "uad8cud55c uc5c5ub370uc774ud2b8 uc2e4ud328");
     },
   });
 
   useEffect(() => {
     const crumbs: { label: string; href?: string }[] = [
-      { label: "Agents", href: "/agents" },
+      { label: "uc5d0uc774uc804ud2b8", href: "/agents" },
     ];
     const agentName = agent?.name ?? routeAgentRef ?? "Agent";
     if (activeView === "dashboard" && !urlRunId) {
@@ -762,20 +762,20 @@ export function AgentDetail() {
     } else {
       crumbs.push({ label: agentName, href: `/agents/${canonicalAgentRef}/dashboard` });
       if (urlRunId) {
-        crumbs.push({ label: "Runs", href: `/agents/${canonicalAgentRef}/runs` });
+        crumbs.push({ label: "uc2e4ud589", href: `/agents/${canonicalAgentRef}/runs` });
         crumbs.push({ label: `Run ${urlRunId.slice(0, 8)}` });
       } else if (activeView === "instructions") {
-        crumbs.push({ label: "Instructions" });
+        crumbs.push({ label: "uc9c0uc2dcuc0acud56d" });
       } else if (activeView === "configuration") {
-        crumbs.push({ label: "Configuration" });
+        crumbs.push({ label: "uc124uc815" });
       // } else if (activeView === "skills") { // TODO: bring back later
-      //   crumbs.push({ label: "Skills" });
+      //   crumbs.push({ label: "uc2a4ud0ac" });
       } else if (activeView === "runs") {
-        crumbs.push({ label: "Runs" });
+        crumbs.push({ label: "uc2e4ud589" });
       } else if (activeView === "budget") {
-        crumbs.push({ label: "Budget" });
+        crumbs.push({ label: "uc608uc0b0" });
       } else {
-        crumbs.push({ label: "Dashboard" });
+        crumbs.push({ label: "ub300uc2dcubcf4ub4dc" });
       }
     }
     setBreadcrumbs(crumbs);
@@ -836,7 +836,7 @@ export function AgentDetail() {
           <RunButton
             onClick={() => agentAction.mutate("invoke")}
             disabled={agentAction.isPending || isPendingApproval}
-            label="Run Heartbeat"
+            label="uc2e4ud589 ud558ud2b8ube44ud2b8"
           />
           <PauseResumeButton
             isPaused={agent.status === "paused"}
@@ -908,12 +908,12 @@ export function AgentDetail() {
         >
           <PageTabBar
             items={[
-              { value: "dashboard", label: "Dashboard" },
-              { value: "instructions", label: "Instructions" },
-              { value: "skills", label: "Skills" },
-              { value: "configuration", label: "Configuration" },
-              { value: "runs", label: "Runs" },
-              { value: "budget", label: "Budget" },
+              { value: "dashboard", label: "ub300uc2dcubcf4ub4dc" },
+              { value: "instructions", label: "uc9c0uc2dcuc0acud56d" },
+              { value: "skills", label: "uc2a4ud0ac" },
+              { value: "configuration", label: "uc124uc815" },
+              { value: "runs", label: "uc2e4ud589" },
+              { value: "budget", label: "uc608uc0b0" },
             ]}
             value={activeView}
             onValueChange={(value) => navigate(`/agents/${canonicalAgentRef}/${value}`)}
@@ -952,7 +952,7 @@ export function AgentDetail() {
               onClick={() => saveConfigActionRef.current?.()}
               disabled={configSaving}
             >
-              {configSaving ? "Saving…" : "Save"}
+              {configSaving ? "uc800uc7a5 uc911…" : "Save"}
             </Button>
           </div>
         </div>
@@ -978,7 +978,7 @@ export function AgentDetail() {
               onClick={() => saveConfigActionRef.current?.()}
               disabled={configSaving}
             >
-              {configSaving ? "Saving…" : "Save"}
+              {configSaving ? "uc800uc7a5 uc911…" : "Save"}
             </Button>
           </div>
         </div>
@@ -1107,7 +1107,7 @@ function LatestRunCard({ runs, agentId }: { runs: HeartbeatRun[]; agentId: strin
               <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
             </span>
           )}
-          {isLive ? "Live Run" : "Latest Run"}
+          {isLive ? "ub77cuc774ube0c uc2e4ud589" : "ucd5cuc2e0 uc2e4ud589"}
         </h3>
         <Link
           to={`/agents/${agentId}/runs/${run.id}`}
@@ -1174,16 +1174,16 @@ function AgentOverview({
 
       {/* Charts */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <ChartCard title="Run Activity" subtitle="Last 14 days">
+        <ChartCard title="uc2e4ud589 ud65cub3d9" subtitle="ucd5cuadfc 14uc77c">
           <RunActivityChart runs={runs} />
         </ChartCard>
-        <ChartCard title="Issues by Priority" subtitle="Last 14 days">
+        <ChartCard title="uc6b0uc120uc21cuc704ubcc4 uc774uc288" subtitle="ucd5cuadfc 14uc77c">
           <PriorityChart issues={assignedIssues} />
         </ChartCard>
-        <ChartCard title="Issues by Status" subtitle="Last 14 days">
+        <ChartCard title="uc0c1ud0dcubcc4 uc774uc288" subtitle="ucd5cuadfc 14uc77c">
           <IssueStatusChart issues={assignedIssues} />
         </ChartCard>
-        <ChartCard title="Success Rate" subtitle="Last 14 days">
+        <ChartCard title="uc131uacf5ub960" subtitle="ucd5cuadfc 14uc77c">
           <SuccessRateChart runs={runs} />
         </ChartCard>
       </div>
@@ -1473,8 +1473,8 @@ function ConfigurationTab({
           ? err.message
           : err instanceof Error
             ? err.message
-            : "Could not save agent";
-      pushToast({ title: "Save failed", body: message, tone: "error" });
+            : "uc5d0uc774uc804ud2b8ub97c uc800uc7a5ud560 uc218 uc5c6uc2b5ub2c8ub2e4";
+      pushToast({ title: "uc800uc7a5 uc2e4ud328", body: message, tone: "error" });
     },
   });
 
@@ -1496,12 +1496,12 @@ function ConfigurationTab({
   const taskAssignLocked = agent.role === "ceo" || canCreateAgents;
   const taskAssignHint =
     taskAssignSource === "ceo_role"
-      ? "Enabled automatically for CEO agents."
+      ? "ubc84uc838 CEO uc5d0uc774uc804ud2b8uc5d0 uc790ub3d9 ud65cuc131ud654ub428."
       : taskAssignSource === "agent_creator"
-        ? "Enabled automatically while this agent can create new agents."
+        ? "uc774 uc5d0uc774uc804ud2b8uac00 uc0c8 uc5d0uc774uc804ud2b8ub97c uc0dduc131ud560 uc218 uc788ub294 ub3d9uc548 uc790ub3d9 ud65cuc131ud654ub428."
         : taskAssignSource === "explicit_grant"
-          ? "Enabled via explicit company permission grant."
-          : "Disabled unless explicitly granted.";
+          ? "uba85uc2dcuc801 ud68cuc0ac uad8cud55c ubd80uc5ecub85c ud65cuc131ud654ub428."
+          : "uba85uc2dcuc801uc73cub85c ubd80uc5ecud558uc9c0 uc54auc73cuba74 ube44ud65cuc131ud654.";
 
   return (
     <div className="space-y-6">
@@ -2234,9 +2234,9 @@ function PromptsTab({
                 <p className="text-xs text-muted-foreground">
                   {selectedFileExists
                     ? selectedFileSummary?.deprecated
-                      ? "Deprecated virtual file"
+                      ? "uc0acuc6a9 uc911ub2e8ub41c uac00uc0c1 ud30cuc77c"
                       : `${selectedFileDetail?.language ?? "text"} file`
-                    : "New file in this bundle"}
+                    : "uc774 ubc88ub4e4uc758 uc0c8 ud30cuc77c"}
                 </p>
               </div>
             </div>
@@ -2282,7 +2282,7 @@ function PromptsTab({
               value={displayValue}
               onChange={(event) => setDraft(event.target.value)}
               className="min-h-[420px] w-full rounded-md border border-border bg-transparent px-3 py-2 font-mono text-sm outline-none"
-              placeholder="File contents"
+              placeholder="ud30cuc77c ub0b4uc6a9"
             />
           )}
         </div>
@@ -2536,7 +2536,7 @@ function AgentSkillsTab({
   }, [agent.adapterType, skillSnapshot?.mode]);
   const hasUnsavedChanges = !arraysEqual(skillDraft, lastSavedSkills);
   const saveStatusLabel = syncSkills.isPending
-    ? "Saving changes..."
+    ? "ubcc0uacbduc0acud56d uc800uc7a5 uc911..."
     : hasUnsavedChanges
       ? "Saving soon..."
       : null;

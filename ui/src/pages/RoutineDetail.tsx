@@ -62,7 +62,7 @@ const concurrencyPolicyDescriptions: Record<string, string> = {
 };
 const catchUpPolicyDescriptions: Record<string, string> = {
   skip_missed: "Ignore schedule windows that were missed while the routine or scheduler was paused.",
-  enqueue_missed_with_cap: "Catch up missed schedule windows in capped batches after recovery.",
+  enqueue_missed_with_cap: "ubcf5uad6c ud6c4 uc81cud55cub41c ubc30uce58ub85c ub204ub77dub41c uc2a4ucf00uc904 ucc3duc744 ub530ub77cuc7a1uc2b5ub2c8ub2e4.",
 };
 const signingModeDescriptions: Record<string, string> = {
   bearer: "Expect a shared bearer token in the Authorization header.",
@@ -340,7 +340,7 @@ export function RoutineDetail() {
 
   useEffect(() => {
     if (!routine) return;
-    setBreadcrumbs([{ label: "Routines", href: "/routines" }, { label: routine.title }]);
+    setBreadcrumbs([{ label: "ub8e8ud2f4", href: "/routines" }, { label: routine.title }]);
     if (!routineDefaults) return;
 
     const changedRoutine = hydratedRoutineIdRef.current !== routine.id;
@@ -422,8 +422,8 @@ export function RoutineDetail() {
     },
     onError: (error) => {
       pushToast({
-        title: "Routine run failed",
-        body: error instanceof Error ? error.message : "Paperclip could not start the routine run.",
+        title: "ub8e8ud2f4 uc2e4ud589 uc2e4ud328",
+        body: error instanceof Error ? error.message : "ub8e8ud2f4 uc2e4ud589uc744 uc2dcuc791ud560 uc218 uc5c6uc2b5ub2c8ub2e4.",
         tone: "error",
       });
     },
@@ -444,8 +444,8 @@ export function RoutineDetail() {
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to update routine",
-        body: error instanceof Error ? error.message : "Paperclip could not update the routine.",
+        title: "ub8e8ud2f4 uc5c5ub370uc774ud2b8 uc2e4ud328",
+        body: error instanceof Error ? error.message : "ub8e8ud2f4uc744 uc5c5ub370uc774ud2b8ud560 uc218 uc5c6uc2b5ub2c8ub2e4.",
         tone: "error",
       });
     },
@@ -584,7 +584,7 @@ export function RoutineDetail() {
   const currentProject = editDraft.projectId ? projectById.get(editDraft.projectId) ?? null : null;
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Repeat} message="Select a company to view routines." />;
+    return <EmptyState icon={Repeat} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 routines." />;
   }
 
   if (isLoading) {
@@ -615,7 +615,7 @@ export function RoutineDetail() {
         <textarea
           ref={titleInputRef}
           className="flex-1 min-w-0 resize-none overflow-hidden bg-transparent text-xl font-bold outline-none placeholder:text-muted-foreground/50"
-          placeholder="Routine title"
+          placeholder="ub8e8ud2f4 uc81cubaa9"
           rows={1}
           value={editDraft.title}
           onChange={(event) => {
@@ -702,7 +702,7 @@ export function RoutineDetail() {
             ref={assigneeSelectorRef}
             value={editDraft.assigneeAgentId}
             options={assigneeOptions}
-            placeholder="Assignee"
+            placeholder="ub2f4ub2f9uc790"
             noneLabel="No assignee"
             searchPlaceholder="Search assignees..."
             emptyMessage="No assignees found."

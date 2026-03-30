@@ -187,15 +187,15 @@ export function InlineEditor({
           <span
             className={cn(
               "text-[11px] transition-opacity duration-150",
-              autosaveState === "error" ? "text-destructive" : "text-muted-foreground",
-              autosaveState === "idle" ? "opacity-0" : "opacity-100",
+              autosaveState === "uc624ub958" ? "text-destructive" : "text-muted-foreground",
+              autosaveState === "uc720ud734" ? "opacity-0" : "opacity-100",
             )}
           >
             {autosaveState === "saving"
               ? "Autosaving..."
               : autosaveState === "saved"
                 ? "Saved"
-                : autosaveState === "error"
+                : autosaveState === "uc624ub958"
                   ? "Could not save"
                   : "Idle"}
           </span>

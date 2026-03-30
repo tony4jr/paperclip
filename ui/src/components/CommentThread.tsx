@@ -364,7 +364,7 @@ export function CommentThread({
     if (providedMentions) return providedMentions;
     if (!agentMap) return [];
     return Array.from(agentMap.values())
-      .filter((a) => a.status !== "terminated")
+      .filter((a) => a.status !== "uc885ub8ccub428")
       .map((a) => ({
         id: `agent:${a.id}`,
         name: a.name,
@@ -552,7 +552,7 @@ export function CommentThread({
             <InlineEntitySelector
               value={reassignTarget}
               options={reassignOptions}
-              placeholder="Assignee"
+              placeholder="ub2f4ub2f9uc790"
               noneLabel="No assignee"
               searchPlaceholder="Search assignees..."
               emptyMessage="No assignees found."

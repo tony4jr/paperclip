@@ -37,13 +37,13 @@ import {
 const concurrencyPolicies = ["coalesce_if_active", "always_enqueue", "skip_if_active"];
 const catchUpPolicies = ["skip_missed", "enqueue_missed_with_cap"];
 const concurrencyPolicyDescriptions: Record<string, string> = {
-  coalesce_if_active: "If a run is already active, keep just one follow-up run queued.",
-  always_enqueue: "Queue every trigger occurrence, even if the routine is already running.",
-  skip_if_active: "Drop new trigger occurrences while a run is still active.",
+  coalesce_if_active: "uc2e4ud589uc774 uc774ubbf8 ud65cuc131ud654ub41c uacbduc6b0 ud6c4uc18d uc2e4ud589uc744 ud558ub098ub9cc ub300uae30uc5f4uc5d0 uc720uc9c0ud569ub2c8ub2e4.",
+  always_enqueue: "ub8e8ud2f4uc774 uc774ubbf8 uc2e4ud589 uc911uc774ub354ub77cub3c4 ubaa8ub4e0 ud2b8ub9acuac70 ubc1cuc0dduc744 ub300uae30uc5f4uc5d0 ucd94uac00ud569ub2c8ub2e4.",
+  skip_if_active: "uc2e4ud589uc774 ud65cuc131ud654ub41c ub3d9uc548 uc0c8 ud2b8ub9acuac70 ubc1cuc0dduc744 ubb34uc2dcud569ub2c8ub2e4.",
 };
 const catchUpPolicyDescriptions: Record<string, string> = {
-  skip_missed: "Ignore windows that were missed while the scheduler or routine was paused.",
-  enqueue_missed_with_cap: "Catch up missed schedule windows in capped batches after recovery.",
+  skip_missed: "uc2a4ucf00uc904ub7ec ub610ub294 ub8e8ud2f4uc774 uc77cuc2dcuc815uc9c0ub41c ub3d9uc548 ub204ub77dub41c ucc3duc744 ubb34uc2dcud569ub2c8ub2e4.",
+  enqueue_missed_with_cap: "ubcf5uad6c ud6c4 uc81cud55cub41c ubc30uce58ub85c ub204ub77dub41c uc2a4ucf00uc904 ucc3duc744 ub530ub77cuc7a1uc2b5ub2c8ub2e4.",
 };
 
 function autoResizeTextarea(element: HTMLTextAreaElement | null) {
@@ -87,7 +87,7 @@ export function Routines() {
   });
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Routines" }]);
+    setBreadcrumbs([{ label: "ub8e8ud2f4" }]);
   }, [setBreadcrumbs]);
 
   const { data: routines, isLoading, error } = useQuery({
@@ -130,8 +130,8 @@ export function Routines() {
       setAdvancedOpen(false);
       await queryClient.invalidateQueries({ queryKey: queryKeys.routines.list(selectedCompanyId!) });
       pushToast({
-        title: "Routine created",
-        body: "Add the first trigger to turn it into a live workflow.",
+        title: "ub8e8ud2f4 uc0dduc131ub428",
+        body: "uccab ubc88uc9f8 ud2b8ub9acuac70ub97c ucd94uac00ud558uc5ec ub77cuc774ube0c uc6ccud06cud50cub85cub85c ub9ccub4dcuc138uc694.",
         tone: "success",
       });
       navigate(`/routines/${routine.id}?tab=triggers`);
@@ -154,8 +154,8 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Failed to update routine",
-        body: mutationError instanceof Error ? mutationError.message : "Paperclip could not update the routine.",
+        title: "ub8e8ud2f4 uc5c5ub370uc774ud2b8 uc2e4ud328",
+        body: mutationError instanceof Error ? mutationError.message : "ub8e8ud2f4uc744 uc5c5ub370uc774ud2b8ud560 uc218 uc5c6uc2b5ub2c8ub2e4.",
         tone: "error",
       });
     },
@@ -177,8 +177,8 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Routine run failed",
-        body: mutationError instanceof Error ? mutationError.message : "Paperclip could not start the routine run.",
+        title: "ub8e8ud2f4 uc2e4ud589 uc2e4ud328",
+        body: mutationError instanceof Error ? mutationError.message : "ub8e8ud2f4 uc2e4ud589uc744 uc2dcuc791ud560 uc218 uc5c6uc2b5ub2c8ub2e4.",
         tone: "error",
       });
     },
@@ -218,7 +218,7 @@ export function Routines() {
   const currentProject = draft.projectId ? projectById.get(draft.projectId) ?? null : null;
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Repeat} message="Select a company to view routines." />;
+    return <EmptyState icon={Repeat} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 routines." />;
   }
 
   if (isLoading) {
@@ -276,7 +276,7 @@ export function Routines() {
             <textarea
               ref={titleInputRef}
               className="w-full resize-none overflow-hidden bg-transparent text-xl font-semibold outline-none placeholder:text-muted-foreground/50"
-              placeholder="Routine title"
+              placeholder="ub8e8ud2f4 uc81cubaa9"
               rows={1}
               value={draft.title}
               onChange={(event) => {
@@ -314,7 +314,7 @@ export function Routines() {
                   ref={assigneeSelectorRef}
                   value={draft.assigneeAgentId}
                   options={assigneeOptions}
-                  placeholder="Assignee"
+                  placeholder="ub2f4ub2f9uc790"
                   noneLabel="No assignee"
                   searchPlaceholder="Search assignees..."
                   emptyMessage="No assignees found."

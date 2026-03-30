@@ -20,11 +20,11 @@ import { DraftInput } from "./agent-config-primitives";
 import { InlineEditor } from "./InlineEditor";
 
 const PROJECT_STATUSES = [
-  { value: "backlog", label: "Backlog" },
+  { value: "backlog", label: "ubc31ub85cuadf8" },
   { value: "planned", label: "Planned" },
-  { value: "in_progress", label: "In Progress" },
-  { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
+  { value: "in_progress", label: "uc9c4ud589 uc911" },
+  { value: "uc644ub8cc", label: "Completed" },
+  { value: "cancelled", label: "ucde8uc18cub428" },
 ];
 
 interface ProjectPropertiesProps {
@@ -36,7 +36,7 @@ interface ProjectPropertiesProps {
   archivePending?: boolean;
 }
 
-export type ProjectFieldSaveState = "idle" | "saving" | "saved" | "error";
+export type ProjectFieldSaveState = "uc720ud734" | "saving" | "saved" | "uc624ub958";
 export type ProjectConfigFieldKey =
   | "name"
   | "description"
@@ -67,7 +67,7 @@ function SaveIndicator({ state }: { state: ProjectFieldSaveState }) {
       </span>
     );
   }
-  if (state === "error") {
+  if (state === "uc624ub958") {
     return (
       <span className="inline-flex items-center gap-1 text-[11px] text-destructive">
         <AlertCircle className="h-3 w-3" />
@@ -232,7 +232,7 @@ export function ProjectProperties({ project, onUpdate, onFieldUpdate, getFieldSa
     }
     onUpdate?.(data);
   };
-  const fieldState = (field: ProjectConfigFieldKey): ProjectFieldSaveState => getFieldSaveState?.(field) ?? "idle";
+  const fieldState = (field: ProjectConfigFieldKey): ProjectFieldSaveState => getFieldSaveState?.(field) ?? "uc720ud734";
 
   const { data: allGoals } = useQuery({
     queryKey: queryKeys.goals.list(selectedCompanyId!),
@@ -478,7 +478,7 @@ export function ProjectProperties({ project, onUpdate, onFieldUpdate, getFieldSa
               onCommit={(name) => commitField("name", { name })}
               immediate
               className="w-full rounded border border-border bg-transparent px-2 py-1 text-sm outline-none"
-              placeholder="Project name"
+              placeholder="ud504ub85cuc81dud2b8 uc774ub984"
             />
           ) : (
             <span className="text-sm">{project.name}</span>
@@ -500,11 +500,11 @@ export function ProjectProperties({ project, onUpdate, onFieldUpdate, getFieldSa
             />
           ) : (
             <p className="text-sm text-muted-foreground">
-              {project.description?.trim() || "No description"}
+              {project.description?.trim() || "uc124uba85 uc5c6uc74c"}
             </p>
           )}
         </PropertyRow>
-        <PropertyRow label={<FieldLabel label="Status" state={fieldState("status")} />}>
+        <PropertyRow label={<FieldLabel label="uc0c1ud0dc" state={fieldState("status")} />}>
           {onUpdate || onFieldUpdate ? (
             <ProjectStatusPicker
               status={project.status}
@@ -581,14 +581,14 @@ export function ProjectProperties({ project, onUpdate, onFieldUpdate, getFieldSa
             </Popover>
           )}
         </PropertyRow>
-        <PropertyRow label={<FieldLabel label="Created" state="idle" />}>
+        <PropertyRow label={<FieldLabel label="Created" state="uc720ud734" />}>
           <span className="text-sm">{formatDate(project.createdAt)}</span>
         </PropertyRow>
-        <PropertyRow label={<FieldLabel label="Updated" state="idle" />}>
+        <PropertyRow label={<FieldLabel label="Updated" state="uc720ud734" />}>
           <span className="text-sm">{formatDate(project.updatedAt)}</span>
         </PropertyRow>
         {project.targetDate && (
-          <PropertyRow label={<FieldLabel label="Target Date" state="idle" />}>
+          <PropertyRow label={<FieldLabel label="Target Date" state="uc720ud734" />}>
             <span className="text-sm">{formatDate(project.targetDate)}</span>
           </PropertyRow>
         )}
@@ -736,7 +736,7 @@ export function ProjectProperties({ project, onUpdate, onFieldUpdate, getFieldSa
                         <span
                           className={cn(
                             "rounded-full px-1.5 py-0.5 text-[10px] uppercase tracking-wide",
-                            service.status === "running"
+                            service.status === "uc2e4ud589 uc911"
                               ? "bg-green-500/15 text-green-700 dark:text-green-300"
                               : service.status === "failed"
                                 ? "bg-red-500/15 text-red-700 dark:text-red-300"

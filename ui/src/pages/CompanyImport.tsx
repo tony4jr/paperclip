@@ -707,7 +707,7 @@ export function CompanyImport() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Org Chart", href: "/org" },
+      { label: "uc870uc9c1ub3c4", href: "/org" },
       { label: "Import" },
     ]);
   }, [setBreadcrumbs]);

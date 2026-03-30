@@ -169,12 +169,12 @@ const statusColors: Record<string, string> = {
 
 const statusLabels: Record<string, string> = {
   todo: "To Do",
-  in_progress: "In Progress",
+  in_progress: "uc9c4ud589 uc911",
   in_review: "In Review",
-  done: "Done",
-  blocked: "Blocked",
-  cancelled: "Cancelled",
-  backlog: "Backlog",
+  done: "uc644ub8cc",
+  blocked: "ucc28ub2e8ub428",
+  cancelled: "ucde8uc18cub428",
+  backlog: "ubc31ub85cuadf8",
 };
 
 export function IssueStatusChart({ issues }: { issues: { status: string; createdAt: Date }[] }) {

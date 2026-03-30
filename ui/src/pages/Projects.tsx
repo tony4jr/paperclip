@@ -19,7 +19,7 @@ export function Projects() {
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Projects" }]);
+    setBreadcrumbs([{ label: "ud504ub85cuc81dud2b8" }]);
   }, [setBreadcrumbs]);
 
   const { data: allProjects, isLoading, error } = useQuery({
@@ -33,7 +33,7 @@ export function Projects() {
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Hexagon} message="Select a company to view projects." />;
+    return <EmptyState icon={Hexagon} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 projects." />;
   }
 
   if (isLoading) {
@@ -54,8 +54,8 @@ export function Projects() {
       {!isLoading && projects.length === 0 && (
         <EmptyState
           icon={Hexagon}
-          message="No projects yet."
-          action="Add Project"
+          message="uc544uc9c1 ud504ub85cuc81dud2b8uac00 uc5c6uc2b5ub2c8ub2e4."
+          action="ud504ub85cuc81dud2b8 ucd94uac00"
           onAction={openNewProject}
         />
       )}

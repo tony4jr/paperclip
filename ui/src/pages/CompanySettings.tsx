@@ -128,7 +128,7 @@ export function CompanySettings() {
     },
     onError: (err) => {
       setInviteError(
-        err instanceof Error ? err.message : "Failed to create invite"
+        err instanceof Error ? err.message : "ucd08ub300 uc0dduc131 uc2e4ud328"
       );
     }
   });
@@ -200,7 +200,7 @@ export function CompanySettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings" }
+      { label: "uc124uc815" }
     ]);
   }, [setBreadcrumbs, selectedCompany?.name]);
 
@@ -233,7 +233,7 @@ export function CompanySettings() {
           General
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
-          <Field label="Company name" hint="The display name for your company.">
+          <Field label="ud68cuc0ac uc774ub984" hint="ud68cuc0acuc758 ud45cuc2dc uc774ub984uc785ub2c8ub2e4.">
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
@@ -242,14 +242,14 @@ export function CompanySettings() {
             />
           </Field>
           <Field
-            label="Description"
-            hint="Optional description shown in the company profile."
+            label="uc124uba85"
+            hint="ud68cuc0ac ud504ub85cud544uc5d0 ud45cuc2dcub418ub294 uc120ud0dduc801 uc124uba85uc785ub2c8ub2e4."
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
               value={description}
-              placeholder="Optional company description"
+              placeholder="ud68cuc0ac uc124uba85 (uc120ud0dduc0acud56d)"
               onChange={(e) => setDescription(e.target.value)}
             />
           </Field>
@@ -273,8 +273,8 @@ export function CompanySettings() {
             </div>
             <div className="flex-1 space-y-3">
               <Field
-                label="Logo"
-                hint="Upload a PNG, JPEG, WEBP, GIF, or SVG logo image."
+                label="ub85cuace0"
+                hint="PNG, JPEG, WEBP, GIF ub610ub294 SVG ub85cuace0 uc774ubbf8uc9c0ub97c uc5c5ub85cub4dcud558uc138uc694."
               >
                 <div className="space-y-2">
                   <input
@@ -291,7 +291,7 @@ export function CompanySettings() {
                         onClick={handleClearLogo}
                         disabled={clearLogoMutation.isPending}
                       >
-                        {clearLogoMutation.isPending ? "Removing..." : "Remove logo"}
+                        {clearLogoMutation.isPending ? "uc81cuac70 uc911..." : "ub85cuace0 uc81cuac70"}
                       </Button>
                     </div>
                   )}
@@ -300,7 +300,7 @@ export function CompanySettings() {
                       {logoUploadError ??
                         (logoUploadMutation.error instanceof Error
                           ? logoUploadMutation.error.message
-                          : "Logo upload failed")}
+                          : "ub85cuace0 uc5c5ub85cub4dc uc2e4ud328")}
                     </span>
                   )}
                   {clearLogoMutation.isError && (
@@ -314,8 +314,8 @@ export function CompanySettings() {
                 </div>
               </Field>
               <Field
-                label="Brand color"
-                hint="Sets the hue for the company icon. Leave empty for auto-generated color."
+                label="ube0cub79cub4dc uc0c9uc0c1"
+                hint="ud68cuc0ac uc544uc774ucf58uc758 uc0c9uc0c1uc744 uc124uc815ud569ub2c8ub2e4. ube44uc6ccub450uba74 uc790ub3d9 uc0dduc131ub429ub2c8ub2e4."
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -333,7 +333,7 @@ export function CompanySettings() {
                         setBrandColor(v);
                       }
                     }}
-                    placeholder="Auto"
+                    placeholder="uc790ub3d9"
                     className="w-28 rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm font-mono outline-none"
                   />
                   {brandColor && (
@@ -361,7 +361,7 @@ export function CompanySettings() {
             onClick={handleSaveGeneral}
             disabled={generalMutation.isPending || !companyName.trim()}
           >
-            {generalMutation.isPending ? "Saving..." : "Save changes"}
+            {generalMutation.isPending ? "uc800uc7a5 uc911..." : "ubcc0uacbduc0acud56d uc800uc7a5"}
           </Button>
           {generalMutation.isSuccess && (
             <span className="text-xs text-muted-foreground">Saved</span>
@@ -370,7 +370,7 @@ export function CompanySettings() {
             <span className="text-xs text-destructive">
               {generalMutation.error instanceof Error
                   ? generalMutation.error.message
-                  : "Failed to save"}
+                  : "uc800uc7a5 uc2e4ud328"}
             </span>
           )}
         </div>
@@ -383,8 +383,8 @@ export function CompanySettings() {
         </div>
         <div className="rounded-md border border-border px-4 py-3">
           <ToggleField
-            label="Require board approval for new hires"
-            hint="New agent hires stay pending until approved by board."
+            label="uc0c8 ucc44uc6a9uc5d0 ubcf4ub4dc uc2b9uc778 ud544uc694"
+            hint="uc0c8 uc5d0uc774uc804ud2b8 ucc44uc6a9uc740 ubcf4ub4dc uc2b9uc778 uc804uae4cuc9c0 ub300uae30 uc0c1ud0dcub85c uc720uc9c0ub429ub2c8ub2e4."
             checked={!!selectedCompany.requireBoardApprovalForNewAgents}
             onChange={(v) => settingsMutation.mutate(v)}
           />
@@ -410,8 +410,8 @@ export function CompanySettings() {
               disabled={inviteMutation.isPending}
             >
               {inviteMutation.isPending
-                ? "Generating..."
-                : "Generate OpenClaw Invite Prompt"}
+                ? "uc0dduc131 uc911..."
+                : "OpenClaw ucd08ub300 ud504ub86cud504ud2b8 uc0dduc131"}
             </Button>
           </div>
           {inviteError && (
@@ -454,7 +454,7 @@ export function CompanySettings() {
                       }
                     }}
                   >
-                    {snippetCopied ? "Copied snippet" : "Copy snippet"}
+                    {snippetCopied ? "uc2a4ub2c8ud3ab ubcf5uc0acub428" : "uc2a4ub2c8ud3ab ubcf5uc0ac"}
                   </Button>
                 </div>
               </div>
@@ -527,16 +527,16 @@ export function CompanySettings() {
               }}
             >
               {archiveMutation.isPending
-                ? "Archiving..."
+                ? "ubcf4uad00 uc911..."
                 : selectedCompany.status === "archived"
-                ? "Already archived"
-                : "Archive company"}
+                ? "uc774ubbf8 ubcf4uad00ub428"
+                : "ud68cuc0ac ubcf4uad00"}
             </Button>
             {archiveMutation.isError && (
               <span className="text-xs text-destructive">
                 {archiveMutation.error instanceof Error
                   ? archiveMutation.error.message
-                  : "Failed to archive company"}
+                  : "ud68cuc0ac ubcf4uad00 uc2e4ud328"}
               </span>
             )}
           </div>

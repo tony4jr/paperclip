@@ -88,25 +88,25 @@ const STAGED_FILE_ACCEPT = "image/*,application/pdf,text/plain,text/markdown,app
 
 const ISSUE_THINKING_EFFORT_OPTIONS = {
   claude_local: [
-    { value: "", label: "Default" },
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
+    { value: "", label: "uae30ubcf8" },
+    { value: "low", label: "ub0aeuc74c" },
+    { value: "medium", label: "ubcf4ud1b5" },
+    { value: "high", label: "ub192uc74c" },
   ],
   codex_local: [
-    { value: "", label: "Default" },
-    { value: "minimal", label: "Minimal" },
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
+    { value: "", label: "uae30ubcf8" },
+    { value: "minimal", label: "ucd5cuc18c" },
+    { value: "low", label: "ub0aeuc74c" },
+    { value: "medium", label: "ubcf4ud1b5" },
+    { value: "high", label: "ub192uc74c" },
   ],
   opencode_local: [
-    { value: "", label: "Default" },
-    { value: "minimal", label: "Minimal" },
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
-    { value: "max", label: "Max" },
+    { value: "", label: "uae30ubcf8" },
+    { value: "minimal", label: "ucd5cuc18c" },
+    { value: "low", label: "ub0aeuc74c" },
+    { value: "medium", label: "ubcf4ud1b5" },
+    { value: "high", label: "ub192uc74c" },
+    { value: "max", label: "ucd5cub300" },
   ],
 } as const;
 
@@ -217,24 +217,24 @@ function formatFileSize(file: File) {
 }
 
 const statuses = [
-  { value: "backlog", label: "Backlog", color: issueStatusText.backlog ?? issueStatusTextDefault },
-  { value: "todo", label: "Todo", color: issueStatusText.todo ?? issueStatusTextDefault },
-  { value: "in_progress", label: "In Progress", color: issueStatusText.in_progress ?? issueStatusTextDefault },
-  { value: "in_review", label: "In Review", color: issueStatusText.in_review ?? issueStatusTextDefault },
-  { value: "done", label: "Done", color: issueStatusText.done ?? issueStatusTextDefault },
+  { value: "backlog", label: "ubc31ub85cuadf8", color: issueStatusText.backlog ?? issueStatusTextDefault },
+  { value: "todo", label: "ud560 uc77c", color: issueStatusText.todo ?? issueStatusTextDefault },
+  { value: "in_progress", label: "uc9c4ud589 uc911", color: issueStatusText.in_progress ?? issueStatusTextDefault },
+  { value: "in_review", label: "uac80ud1a0 uc911", color: issueStatusText.in_review ?? issueStatusTextDefault },
+  { value: "done", label: "uc644ub8cc", color: issueStatusText.done ?? issueStatusTextDefault },
 ];
 
 const priorities = [
-  { value: "critical", label: "Critical", icon: AlertTriangle, color: priorityColor.critical ?? priorityColorDefault },
-  { value: "high", label: "High", icon: ArrowUp, color: priorityColor.high ?? priorityColorDefault },
-  { value: "medium", label: "Medium", icon: Minus, color: priorityColor.medium ?? priorityColorDefault },
-  { value: "low", label: "Low", icon: ArrowDown, color: priorityColor.low ?? priorityColorDefault },
+  { value: "critical", label: "uc2ecuac01", icon: AlertTriangle, color: priorityColor.critical ?? priorityColorDefault },
+  { value: "high", label: "ub192uc74c", icon: ArrowUp, color: priorityColor.high ?? priorityColorDefault },
+  { value: "medium", label: "ubcf4ud1b5", icon: Minus, color: priorityColor.medium ?? priorityColorDefault },
+  { value: "low", label: "ub0aeuc74c", icon: ArrowDown, color: priorityColor.low ?? priorityColorDefault },
 ];
 
 const EXECUTION_WORKSPACE_MODES = [
-  { value: "shared_workspace", label: "Project default" },
-  { value: "isolated_workspace", label: "New isolated workspace" },
-  { value: "reuse_existing", label: "Reuse existing workspace" },
+  { value: "shared_workspace", label: "ud504ub85cuc81dud2b8 uae30ubcf8" },
+  { value: "isolated_workspace", label: "uc0c8 uaca9ub9acub41c uc6ccud06cuc2a4ud398uc774uc2a4" },
+  { value: "reuse_existing", label: "uae30uc874 uc6ccud06cuc2a4ud398uc774uc2a4 uc7acuc0acuc6a9" },
 ] as const;
 
 function defaultProjectWorkspaceIdForProject(project: { workspaces?: Array<{ id: string; isPrimary: boolean }>; executionWorkspacePolicy?: { defaultProjectWorkspaceId?: string | null } | null } | null | undefined) {
@@ -361,7 +361,7 @@ export function NewIssueDialog() {
   const mentionOptions = useMemo<MentionOption[]>(() => {
     const options: MentionOption[] = [];
     const activeAgents = [...(agents ?? [])]
-      .filter((agent) => agent.status !== "terminated")
+      .filter((agent) => agent.status !== "uc885ub8ccub428")
       .sort((a, b) => a.name.localeCompare(b.name));
     for (const agent of activeAgents) {
       options.push({
@@ -772,9 +772,9 @@ export function NewIssueDialog() {
   );
   const assigneeOptionsTitle =
     assigneeAdapterType === "claude_local"
-      ? "Claude options"
+      ? "uc5d0uc774uc804ud2b8 uc635uc158"
       : assigneeAdapterType === "codex_local"
-        ? "Codex options"
+        ? "uc5d0uc774uc804ud2b8 uc635uc158"
         : assigneeAdapterType === "opencode_local"
           ? "OpenCode options"
         : "Agent options";
@@ -789,7 +789,7 @@ export function NewIssueDialog() {
     () => [
       ...currentUserAssigneeOption(currentUserId),
       ...sortAgentsByRecency(
-        (agents ?? []).filter((agent) => agent.status !== "terminated"),
+        (agents ?? []).filter((agent) => agent.status !== "uc885ub8ccub428"),
         recentAssigneeIds,
       ).map((agent) => ({
         id: assigneeValueFromSelection({ assigneeAgentId: agent.id }),
@@ -979,7 +979,7 @@ export function NewIssueDialog() {
         <div className="px-4 pt-4 pb-2 shrink-0">
           <textarea
             className="w-full text-lg font-semibold bg-transparent outline-none resize-none overflow-hidden placeholder:text-muted-foreground/50"
-            placeholder="Issue title"
+            placeholder="uc774uc288 uc81cubaa9"
             rows={1}
             value={title}
             onChange={(e) => {
@@ -1024,7 +1024,7 @@ export function NewIssueDialog() {
                 ref={assigneeSelectorRef}
                 value={assigneeValue}
                 options={assigneeOptions}
-                placeholder="Assignee"
+                placeholder="ub2f4ub2f9uc790"
                 disablePortal
                 noneLabel="No assignee"
                 searchPlaceholder="Search assignees..."
@@ -1462,7 +1462,7 @@ export function NewIssueDialog() {
             >
               <span className="inline-flex items-center justify-center gap-1.5">
                 {createIssue.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-                <span>{createIssue.isPending ? "Creating..." : "Create Issue"}</span>
+                <span>{createIssue.isPending ? "Creating..." : "uc774uc288 uc0dduc131"}</span>
               </span>
             </Button>
           </div>

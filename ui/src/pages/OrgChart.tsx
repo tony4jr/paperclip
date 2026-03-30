@@ -164,7 +164,7 @@ export function OrgChart() {
   }, [agents]);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Org Chart" }]);
+    setBreadcrumbs([{ label: "uc870uc9c1ub3c4" }]);
   }, [setBreadcrumbs]);
 
   // Layout computation
@@ -257,7 +257,7 @@ export function OrgChart() {
   }, [zoom, pan]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Network} message="Select a company to view the org chart." />;
+    return <EmptyState icon={Network} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 the org chart." />;
   }
 
   if (isLoading) {

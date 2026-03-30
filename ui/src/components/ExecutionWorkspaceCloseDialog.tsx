@@ -69,7 +69,7 @@ export function ExecutionWorkspaceCloseDialog({
       pushToast({
         title: "Failed to close workspace",
         body: error instanceof Error ? error.message : "Unknown error",
-        tone: "error",
+        tone: "uc624ub958",
       });
     },
   });

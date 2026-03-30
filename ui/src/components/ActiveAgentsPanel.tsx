@@ -15,7 +15,7 @@ import { useLiveRunTranscripts } from "./transcript/useLiveRunTranscripts";
 const MIN_DASHBOARD_RUNS = 4;
 
 function isRunActive(run: LiveRunForIssue): boolean {
-  return run.status === "queued" || run.status === "running";
+  return run.status === "queued" || run.status === "uc2e4ud589 uc911";
 }
 
 interface ActiveAgentsPanelProps {

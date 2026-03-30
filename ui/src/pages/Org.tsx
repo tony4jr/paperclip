@@ -94,7 +94,7 @@ export function Org() {
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Org Chart" }]);
+    setBreadcrumbs([{ label: "uc870uc9c1ub3c4" }]);
   }, [setBreadcrumbs]);
 
   const { data, isLoading, error } = useQuery({
@@ -104,7 +104,7 @@ export function Org() {
   });
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={GitBranch} message="Select a company to view org chart." />;
+    return <EmptyState icon={GitBranch} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 org chart." />;
   }
 
   if (isLoading) {
@@ -118,7 +118,7 @@ export function Org() {
       {data && data.length === 0 && (
         <EmptyState
           icon={GitBranch}
-          message="No agents in the organization. Create agents to build your org chart."
+          message="uc870uc9c1uc5d0 uc5d0uc774uc804ud2b8uac00 uc5c6uc2b5ub2c8ub2e4. uc5d0uc774uc804ud2b8ub97c uc0dduc131ud558uc5ec uc870uc9c1ub3c4ub97c ub9ccub4dcuc138uc694."
         />
       )}
 

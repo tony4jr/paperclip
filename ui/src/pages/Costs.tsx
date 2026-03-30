@@ -118,27 +118,27 @@ function FinanceSummaryCard({
       </CardHeader>
       <CardContent className="grid gap-3 px-5 pb-5 pt-2 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile
-          label="Debits"
+          label="uc9c0ucd9c"
           value={formatCents(debitCents)}
           subtitle={`${eventCount} total event${eventCount === 1 ? "" : "s"} in range`}
           icon={ArrowUpRight}
         />
         <MetricTile
-          label="Credits"
+          label="ud06cub808ub527"
           value={formatCents(creditCents)}
-          subtitle="Refunds, offsets, and credit returns"
+          subtitle="ud658ubd88, uc0c1uc1c4 ubc0f ud06cub808ub527 ubc18ud658"
           icon={ArrowDownLeft}
         />
         <MetricTile
-          label="Net"
+          label="uc21cuc561"
           value={formatCents(netCents)}
-          subtitle="Debit minus credit for the selected period"
+          subtitle="uc120ud0dd uae30uac04uc758 uc9c0ucd9c ub9c8uc774ub108uc2a4 ud06cub808ub527"
           icon={ReceiptText}
         />
         <MetricTile
-          label="Estimated"
+          label="ucd94uc815"
           value={formatCents(estimatedDebitCents)}
-          subtitle="Estimated debits that are not yet invoice-authoritative"
+          subtitle="uc544uc9c1 uccaduad6cuc11c ud655uc815ub418uc9c0 uc54auc740 ucd94uc815 uc9c0ucd9c"
           icon={Coins}
         />
       </CardContent>
@@ -168,7 +168,7 @@ export function Costs() {
   } = useDateRange();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Costs" }]);
+    setBreadcrumbs([{ label: "ube44uc6a9" }]);
   }, [setBreadcrumbs]);
 
   const [today, setToday] = useState(() => new Date().toDateString());
@@ -529,7 +529,7 @@ export function Costs() {
   }), [budgetPolicies]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={DollarSign} message="Select a company to view costs." />;
+    return <EmptyState icon={DollarSign} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 costs." />;
   }
 
   const showCustomPrompt = preset === "custom" && !customReady;
@@ -581,35 +581,35 @@ export function Costs() {
 
           <div className="grid gap-3 lg:grid-cols-4">
             <MetricTile
-              label="Inference spend"
+              label="AI ucd94ub860 ube44uc6a9"
               value={formatCents(spendData?.summary.spendCents ?? 0)}
               subtitle={`${formatTokens(inferenceTokenTotal)} tokens across request-scoped events`}
               icon={DollarSign}
             />
             <MetricTile
-              label="Budget"
+              label="uc608uc0b0"
               value={activeBudgetIncidents.length > 0 ? String(activeBudgetIncidents.length) : (
                 spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
                   ? `${spendData.summary.utilizationPercent}%`
-                  : "Open"
+                  : "uc5f4ub9bc"
               )}
               subtitle={
                 activeBudgetIncidents.length > 0
                   ? `${budgetData?.pausedAgentCount ?? 0} agents paused · ${budgetData?.pausedProjectCount ?? 0} projects paused`
                   : spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
                     ? `${formatCents(spendData.summary.spendCents)} of ${formatCents(spendData.summary.budgetCents)}`
-                    : "No monthly cap configured"
+                    : "uc6d4uac04 ud55cub3c4 ubbf8uc124uc815"
               }
               icon={Coins}
             />
             <MetricTile
-              label="Finance net"
+              label="uc7acubb34 uc21cuc561"
               value={formatCents(financeData?.summary.netCents ?? 0)}
               subtitle={`${formatCents(financeData?.summary.debitCents ?? 0)} debits · ${formatCents(financeData?.summary.creditCents ?? 0)} credits`}
               icon={ReceiptText}
             />
             <MetricTile
-              label="Finance events"
+              label="uc7acubb34 uc774ubca4ud2b8"
               value={String(financeData?.summary.eventCount ?? 0)}
               subtitle={`${formatCents(financeData?.summary.estimatedDebitCents ?? 0)} estimated in range`}
               icon={ArrowUpRight}
@@ -671,7 +671,7 @@ export function Costs() {
                         <div className="mt-1 text-sm text-muted-foreground">
                           {spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
                             ? `Budget ${formatCents(spendData.summary.budgetCents)}`
-                            : "Unlimited budget"}
+                            : "ubb34uc81cud55c uc608uc0b0"}
                         </div>
                       </div>
                       <div className="border border-border px-4 py-3 text-right">

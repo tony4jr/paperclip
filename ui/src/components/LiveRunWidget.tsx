@@ -21,7 +21,7 @@ function toIsoString(value: string | Date | null | undefined): string | null {
 }
 
 function isRunActive(status: string): boolean {
-  return status === "queued" || status === "running";
+  return status === "queued" || status === "uc2e4ud589 uc911";
 }
 
 export function LiveRunWidget({ issueId, companyId }: LiveRunWidgetProps) {
