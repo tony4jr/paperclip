@@ -38,11 +38,11 @@ import { StatusBadge } from "./StatusBadge";
 import { ChoosePathButton } from "./PathInstructionsModal";
 
 const projectStatuses = [
-  { value: "backlog", label: "ubc31ub85cuadf8" },
+  { value: "backlog", label: "백로그" },
   { value: "planned", label: "Planned" },
-  { value: "in_progress", label: "uc9c4ud589 uc911" },
-  { value: "uc644ub8cc", label: "Completed" },
-  { value: "cancelled", label: "ucde8uc18cub428" },
+  { value: "in_progress", label: "진행 중" },
+  { value: "완료", label: "Completed" },
+  { value: "cancelled", label: "취소됨" },
 ];
 
 export function NewProjectDialog() {
@@ -78,7 +78,7 @@ export function NewProjectDialog() {
   const mentionOptions = useMemo<MentionOption[]>(() => {
     const options: MentionOption[] = [];
     const activeAgents = [...(agents ?? [])]
-      .filter((agent) => agent.status !== "uc885ub8ccub428")
+      .filter((agent) => agent.status !== "종료됨")
       .sort((a, b) => a.name.localeCompare(b.name));
     for (const agent of activeAgents) {
       options.push({
@@ -253,7 +253,7 @@ export function NewProjectDialog() {
         <div className="px-4 pt-4 pb-2 shrink-0">
           <input
             className="w-full text-lg font-semibold bg-transparent outline-none placeholder:text-muted-foreground/50"
-            placeholder="ud504ub85cuc81dud2b8 uc774ub984"
+            placeholder="프로젝트 이름"
             value={name}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => {
@@ -441,7 +441,7 @@ export function NewProjectDialog() {
             disabled={!name.trim() || createProject.isPending}
             onClick={handleSubmit}
           >
-            {createProject.isPending ? "uc0dduc131 uc911…" : "Create project"}
+            {createProject.isPending ? "생성 중…" : "Create project"}
           </Button>
         </div>
       </DialogContent>

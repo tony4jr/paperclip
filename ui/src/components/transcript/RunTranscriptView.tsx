@@ -50,14 +50,14 @@ type TranscriptBlock =
       input: unknown;
       result?: string;
       isError?: boolean;
-      status: "uc2e4ud589 uc911" | "uc644ub8cc" | "uc624ub958";
+      status: "실행 중" | "완료" | "오류";
     }
   | {
       type: "activity";
       ts: string;
       activityId?: string;
       name: string;
-      status: "uc2e4ud589 uc911" | "uc644ub8cc";
+      status: "실행 중" | "완료";
     }
   | {
       type: "command_group";
@@ -69,7 +69,7 @@ type TranscriptBlock =
         input: unknown;
         result?: string;
         isError?: boolean;
-        status: "uc2e4ud589 uc911" | "uc644ub8cc" | "uc624ub958";
+        status: "실행 중" | "완료" | "오류";
       }>;
     }
   | {
@@ -83,7 +83,7 @@ type TranscriptBlock =
         input: unknown;
         result?: string;
         isError?: boolean;
-        status: "uc2e4ud589 uc911" | "uc644ub8cc" | "uc624ub958";
+        status: "실행 중" | "완료" | "오류";
       }>;
     }
   | {
@@ -101,7 +101,7 @@ type TranscriptBlock =
       type: "event";
       ts: string;
       label: string;
-      tone: "info" | "warn" | "uc624ub958" | "neutral";
+      tone: "info" | "warn" | "오류" | "neutral";
       text: string;
       detail?: string;
     };
@@ -273,8 +273,8 @@ function summarizeToolResult(result: string | undefined, isError: boolean | unde
     if (structured.body) {
       return truncate(structured.body.split("\n")[0] ?? structured.body, density === "compact" ? 84 : 140);
     }
-    if (structured.status === "uc644ub8cc") return "Completed";
-    if (structured.status === "failed" || structured.status === "uc624ub958") {
+    if (structured.status === "완료") return "Completed";
+    if (structured.status === "failed" || structured.status === "오류") {
       return structured.exitCode ? `Failed with exit code ${structured.exitCode}` : "Failed";
     }
   }
@@ -286,11 +286,11 @@ function summarizeToolResult(result: string | undefined, isError: boolean | unde
   return truncate(firstLine, density === "compact" ? 84 : 140);
 }
 
-function parseSystemActivity(text: string): { activityId?: string; name: string; status: "uc2e4ud589 uc911" | "uc644ub8cc" } | null {
+function parseSystemActivity(text: string): { activityId?: string; name: string; status: "실행 중" | "완료" } | null {
   const match = text.match(/^item (started|completed):\s*([a-z0-9_-]+)(?:\s+\(id=([^)]+)\))?$/i);
   if (!match) return null;
   return {
-    status: match[1].toLowerCase() === "started" ? "uc2e4ud589 uc911" : "uc644ub8cc",
+    status: match[1].toLowerCase() === "started" ? "실행 중" : "완료",
     name: humanizeLabel(match[2] ?? "Activity"),
     activityId: match[3] || undefined,
   };
@@ -437,7 +437,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
         name: displayToolName(entry.name, entry.input),
         toolUseId: entry.toolUseId ?? extractToolUseId(entry.input),
         input: entry.input,
-        status: "uc2e4ud589 uc911",
+        status: "실행 중",
       };
       blocks.push(toolBlock);
       if (toolBlock.toolUseId) {
@@ -449,12 +449,12 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
     if (entry.kind === "tool_result") {
       const matched =
         pendingToolBlocks.get(entry.toolUseId)
-        ?? [...blocks].reverse().find((block): block is Extract<TranscriptBlock, { type: "tool" }> => block.type === "tool" && block.status === "uc2e4ud589 uc911");
+        ?? [...blocks].reverse().find((block): block is Extract<TranscriptBlock, { type: "tool" }> => block.type === "tool" && block.status === "실행 중");
 
       if (matched) {
         matched.result = entry.content;
         matched.isError = entry.isError;
-        matched.status = entry.isError ? "uc624ub958" : "uc644ub8cc";
+        matched.status = entry.isError ? "오류" : "완료";
         matched.endTs = entry.ts;
         pendingToolBlocks.delete(entry.toolUseId);
       } else {
@@ -467,7 +467,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
           input: null,
           result: entry.content,
           isError: entry.isError,
-          status: entry.isError ? "uc624ub958" : "uc644ub8cc",
+          status: entry.isError ? "오류" : "완료",
         });
       }
       continue;
@@ -489,7 +489,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
         type: "event",
         ts: entry.ts,
         label: "result",
-        tone: entry.isError ? "uc624ub958" : "info",
+        tone: entry.isError ? "오류" : "info",
         text: entry.text.trim() || entry.errors[0] || (entry.isError ? "Run failed" : "Completed"),
       });
       continue;
@@ -525,7 +525,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
         if (existing) {
           existing.status = activity.status;
           existing.ts = entry.ts;
-          if (activity.status === "uc644ub8cc" && activity.activityId) {
+          if (activity.status === "완료" && activity.activityId) {
             pendingActivityBlocks.delete(activity.activityId);
           }
         } else {
@@ -537,7 +537,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
             status: activity.status,
           };
           blocks.push(block);
-          if (activity.status === "uc2e4ud589 uc911" && activity.activityId) {
+          if (activity.status === "실행 중" && activity.activityId) {
             pendingActivityBlocks.set(activity.activityId, block);
           }
         }
@@ -555,7 +555,7 @@ export function normalizeTranscript(entries: TranscriptEntry[], streaming: boole
 
     const activeCommandBlock = [...blocks].reverse().find(
       (block): block is Extract<TranscriptBlock, { type: "tool" }> =>
-        block.type === "tool" && block.status === "uc2e4ud589 uc911" && isCommandTool(block.name, block.input),
+        block.type === "tool" && block.status === "실행 중" && isCommandTool(block.name, block.input),
     );
     if (activeCommandBlock) {
       activeCommandBlock.result = activeCommandBlock.result
@@ -647,45 +647,45 @@ function TranscriptToolCard({
   block: Extract<TranscriptBlock, { type: "tool" }>;
   density: TranscriptDensity;
 }) {
-  const [open, setOpen] = useState(block.status === "uc624ub958");
+  const [open, setOpen] = useState(block.status === "오류");
   const compact = density === "compact";
   const parsedResult = parseStructuredToolResult(block.result);
   const statusLabel =
-    block.status === "uc2e4ud589 uc911"
+    block.status === "실행 중"
       ? "Running"
-      : block.status === "uc624ub958"
+      : block.status === "오류"
         ? "Errored"
         : "Completed";
   const statusTone =
-    block.status === "uc2e4ud589 uc911"
+    block.status === "실행 중"
       ? "text-cyan-700 dark:text-cyan-300"
-      : block.status === "uc624ub958"
+      : block.status === "오류"
         ? "text-red-700 dark:text-red-300"
         : "text-emerald-700 dark:text-emerald-300";
   const detailsClass = cn(
     "space-y-3",
-    block.status === "uc624ub958" && "rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3",
+    block.status === "오류" && "rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3",
   );
   const iconClass = cn(
     "mt-0.5 h-3.5 w-3.5 shrink-0",
-    block.status === "uc624ub958"
+    block.status === "오류"
       ? "text-red-600 dark:text-red-300"
-      : block.status === "uc644ub8cc"
+      : block.status === "완료"
         ? "text-emerald-600 dark:text-emerald-300"
         : "text-cyan-600 dark:text-cyan-300",
   );
-  const summary = block.status === "uc2e4ud589 uc911"
+  const summary = block.status === "실행 중"
     ? summarizeToolInput(block.name, block.input, density)
-    : block.status === "uc644ub8cc" && parsedResult?.body
+    : block.status === "완료" && parsedResult?.body
       ? truncate(parsedResult.body.split("\n")[0] ?? parsedResult.body, compact ? 84 : 140)
       : summarizeToolResult(block.result, block.isError, density);
 
   return (
-    <div className={cn(block.status === "uc624ub958" && "rounded-xl border border-red-500/20 bg-red-500/[0.04] p-3")}>
+    <div className={cn(block.status === "오류" && "rounded-xl border border-red-500/20 bg-red-500/[0.04] p-3")}>
       <div className="flex items-start gap-2">
-        {block.status === "uc624ub958" ? (
+        {block.status === "오류" ? (
           <CircleAlert className={iconClass} />
-        ) : block.status === "uc644ub8cc" ? (
+        ) : block.status === "완료" ? (
           <Check className={iconClass} />
         ) : (
           <Wrench className={iconClass} />
@@ -730,7 +730,7 @@ function TranscriptToolCard({
                 </div>
                 <pre className={cn(
                   "overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11px]",
-                  block.status === "uc624ub958" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
+                  block.status === "오류" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
                 )}>
                   {block.result ? formatToolPayload(block.result) : "Waiting for result..."}
                 </pre>
@@ -757,9 +757,9 @@ function TranscriptCommandGroup({
 }) {
   const [open, setOpen] = useState(false);
   const compact = density === "compact";
-  const runningItem = [...block.items].reverse().find((item) => item.status === "uc2e4ud589 uc911");
+  const runningItem = [...block.items].reverse().find((item) => item.status === "실행 중");
   const latestItem = block.items[block.items.length - 1] ?? null;
-  const hasError = block.items.some((item) => item.status === "uc624ub958");
+  const hasError = block.items.some((item) => item.status === "오류");
   const isRunning = Boolean(runningItem);
   const showExpandedErrorState = open && hasError;
   const title = isRunning
@@ -817,7 +817,7 @@ function TranscriptCommandGroup({
               {subtitle}
             </div>
           )}
-          {!subtitle && latestItem?.status === "uc624ub958" && open && (
+          {!subtitle && latestItem?.status === "오류" && open && (
             <div className={cn("mt-1", compact ? "text-xs" : "text-sm", statusTone)}>
               Command failed
             </div>
@@ -845,9 +845,9 @@ function TranscriptCommandGroup({
               <div className="flex items-center gap-2">
                 <span className={cn(
                   "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                  item.status === "uc624ub958"
+                  item.status === "오류"
                     ? "border-red-500/25 bg-red-500/[0.08] text-red-600 dark:text-red-300"
-                    : item.status === "uc2e4ud589 uc911"
+                    : item.status === "실행 중"
                       ? "border-cyan-500/25 bg-cyan-500/[0.08] text-cyan-600 dark:text-cyan-300"
                       : "border-border/70 bg-background text-foreground/55",
                 )}>
@@ -860,7 +860,7 @@ function TranscriptCommandGroup({
               {item.result && (
                 <pre className={cn(
                   "overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11px]",
-                  item.status === "uc624ub958" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
+                  item.status === "오류" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
                 )}>
                   {formatToolPayload(item.result)}
                 </pre>
@@ -882,8 +882,8 @@ function TranscriptToolGroup({
 }) {
   const [open, setOpen] = useState(false);
   const compact = density === "compact";
-  const runningItem = [...block.items].reverse().find((item) => item.status === "uc2e4ud589 uc911");
-  const hasError = block.items.some((item) => item.status === "uc624ub958");
+  const runningItem = [...block.items].reverse().find((item) => item.status === "실행 중");
+  const hasError = block.items.some((item) => item.status === "오류");
   const isRunning = Boolean(runningItem);
   const uniqueNames = [...new Set(block.items.map((item) => item.name))];
   const toolLabel =
@@ -913,8 +913,8 @@ function TranscriptToolGroup({
       >
         <div className={cn("flex shrink-0 items-center", subtitle && "mt-0.5")}>
           {block.items.slice(0, Math.min(block.items.length, 3)).map((item, index) => {
-            const isItemRunning = item.status === "uc2e4ud589 uc911";
-            const isItemError = item.status === "uc624ub958";
+            const isItemRunning = item.status === "실행 중";
+            const isItemError = item.status === "오류";
             return (
               <span
                 key={`${item.ts}-${index}`}
@@ -960,9 +960,9 @@ function TranscriptToolGroup({
               <div className="flex items-center gap-2">
                 <span className={cn(
                   "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                  item.status === "uc624ub958"
+                  item.status === "오류"
                     ? "border-red-500/25 bg-red-500/[0.08] text-red-600 dark:text-red-300"
-                    : item.status === "uc2e4ud589 uc911"
+                    : item.status === "실행 중"
                       ? "border-cyan-500/25 bg-cyan-500/[0.08] text-cyan-600 dark:text-cyan-300"
                       : "border-border/70 bg-background text-foreground/55",
                 )}>
@@ -972,11 +972,11 @@ function TranscriptToolGroup({
                   {humanizeLabel(item.name)}
                 </span>
                 <span className={cn("text-[10px] font-semibold uppercase tracking-[0.14em]",
-                  item.status === "uc2e4ud589 uc911" ? "text-cyan-700 dark:text-cyan-300"
-                  : item.status === "uc624ub958" ? "text-red-700 dark:text-red-300"
+                  item.status === "실행 중" ? "text-cyan-700 dark:text-cyan-300"
+                  : item.status === "오류" ? "text-red-700 dark:text-red-300"
                   : "text-emerald-700 dark:text-emerald-300"
                 )}>
-                  {item.status === "uc2e4ud589 uc911" ? "Running" : item.status === "uc624ub958" ? "Errored" : "Completed"}
+                  {item.status === "실행 중" ? "Running" : item.status === "오류" ? "Errored" : "Completed"}
                 </span>
               </div>
               <div className={cn("grid gap-2 pl-7", compact ? "grid-cols-1" : "lg:grid-cols-2")}>
@@ -991,7 +991,7 @@ function TranscriptToolGroup({
                     <div className="mb-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Result</div>
                     <pre className={cn(
                       "overflow-x-auto whitespace-pre-wrap break-words font-mono text-[11px]",
-                      item.status === "uc624ub958" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
+                      item.status === "오류" ? "text-red-700 dark:text-red-300" : "text-foreground/80",
                     )}>
                       {formatToolPayload(item.result)}
                     </pre>
@@ -1015,7 +1015,7 @@ function TranscriptActivityRow({
 }) {
   return (
     <div className="flex items-start gap-2">
-      {block.status === "uc644ub8cc" ? (
+      {block.status === "완료" ? (
         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-300" />
       ) : (
         <span className="relative mt-1 flex h-2.5 w-2.5 shrink-0">
@@ -1042,7 +1042,7 @@ function TranscriptEventRow({
 }) {
   const compact = density === "compact";
   const toneClasses =
-    block.tone === "uc624ub958"
+    block.tone === "오류"
       ? "rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3 text-red-700 dark:text-red-300"
       : block.tone === "warn"
         ? "text-amber-700 dark:text-amber-300"
@@ -1053,7 +1053,7 @@ function TranscriptEventRow({
   return (
     <div className={toneClasses}>
       <div className="flex items-start gap-2">
-        {block.tone === "uc624ub958" ? (
+        {block.tone === "오류" ? (
           <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         ) : block.tone === "warn" ? (
           <TerminalSquare className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -1061,7 +1061,7 @@ function TranscriptEventRow({
           <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-current/50" />
         )}
         <div className="min-w-0 flex-1">
-          {block.label === "result" && block.tone !== "uc624ub958" ? (
+          {block.label === "result" && block.tone !== "오류" ? (
             <div className={cn("whitespace-pre-wrap break-words text-sky-700 dark:text-sky-300", compact ? "text-[11px]" : "text-xs")}>
               {block.text}
             </div>

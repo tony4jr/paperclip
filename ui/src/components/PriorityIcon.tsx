@@ -6,10 +6,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Button } from "@/components/ui/button";
 
 const priorityConfig: Record<string, { icon: typeof ArrowUp; color: string; label: string }> = {
-  critical: { icon: AlertTriangle, color: priorityColor.critical ?? priorityColorDefault, label: "uc2ecuac01" },
-  high: { icon: ArrowUp, color: priorityColor.high ?? priorityColorDefault, label: "ub192uc74c" },
-  medium: { icon: Minus, color: priorityColor.medium ?? priorityColorDefault, label: "ubcf4ud1b5" },
-  low: { icon: ArrowDown, color: priorityColor.low ?? priorityColorDefault, label: "ub0aeuc74c" },
+  critical: { icon: AlertTriangle, color: priorityColor.critical ?? priorityColorDefault, label: "심각" },
+  high: { icon: ArrowUp, color: priorityColor.high ?? priorityColorDefault, label: "높음" },
+  medium: { icon: Minus, color: priorityColor.medium ?? priorityColorDefault, label: "보통" },
+  low: { icon: ArrowDown, color: priorityColor.low ?? priorityColorDefault, label: "낮음" },
 };
 
 const allPriorities = ["critical", "high", "medium", "low"];

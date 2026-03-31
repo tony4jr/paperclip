@@ -50,10 +50,10 @@ export function AgentProperties({ agent, runtimeState }: AgentPropertiesProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <PropertyRow label="uc0c1ud0dc">
+        <PropertyRow label="상태">
           <StatusBadge status={agent.status} />
         </PropertyRow>
-        <PropertyRow label="uc5edud560">
+        <PropertyRow label="역할">
           <span className="text-sm">{roleLabels[agent.role] ?? agent.role}</span>
         </PropertyRow>
         {agent.title && (

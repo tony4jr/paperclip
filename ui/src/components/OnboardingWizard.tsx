@@ -130,7 +130,7 @@ export function OnboardingWizard() {
 
   // Step 3
   const [taskTitle, setTaskTitle] = useState(
-    "uccab ubc88uc9f8 uc5d4uc9c0ub2c8uc5b4ub97c ucc44uc6a9ud558uace0 ucc44uc6a9 uacc4ud68duc744 uc0dduc131ud558uc138uc694"
+    "첫 번째 엔지니어를 채용하고 채용 계획을 생성하세요"
   );
   const [taskDescription, setTaskDescription] = useState(
     DEFAULT_TASK_DESCRIPTION
@@ -299,7 +299,7 @@ export function OnboardingWizard() {
     setAdapterEnvLoading(false);
     setForceUnsetAnthropicApiKey(false);
     setUnsetAnthropicLoading(false);
-    setTaskTitle("uccab ubc88uc9f8 uc5d4uc9c0ub2c8uc5b4ub97c ucc44uc6a9ud558uace0 ucc44uc6a9 uacc4ud68duc744 uc0dduc131ud558uc138uc694");
+    setTaskTitle("첫 번째 엔지니어를 채용하고 채용 계획을 생성하세요");
     setTaskDescription(DEFAULT_TASK_DESCRIPTION);
     setCreatedCompanyId(null);
     setCreatedCompanyPrefix(null);
@@ -355,7 +355,7 @@ export function OnboardingWizard() {
   ): Promise<AdapterEnvironmentTestResult | null> {
     if (!createdCompanyId) {
       setAdapterEnvError(
-        "uc5b4ub311ud130 ud658uacbduc744 ud14cuc2a4ud2b8ud558uae30 uc804uc5d0 ud68cuc0acub97c uc0dduc131ud558uac70ub098 uc120ud0ddud558uc138uc694."
+        "어댑터 환경을 테스트하기 전에 회사를 생성하거나 선택하세요."
       );
       return null;
     }
@@ -373,7 +373,7 @@ export function OnboardingWizard() {
       return result;
     } catch (err) {
       setAdapterEnvError(
-        err instanceof Error ? err.message : "uc5b4ub311ud130 ud658uacbd ud14cuc2a4ud2b8 uc2e4ud328"
+        err instanceof Error ? err.message : "어댑터 환경 테스트 실패"
       );
       return null;
     } finally {
@@ -399,7 +399,7 @@ export function OnboardingWizard() {
             ? { description: parsedGoal.description }
             : {}),
           level: "company",
-          status: "ud65cuc131"
+          status: "활성"
         });
         setCreatedCompanyGoalId(goal.id);
         queryClient.invalidateQueries({
@@ -411,7 +411,7 @@ export function OnboardingWizard() {
 
       setStep(2);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ud68cuc0ac uc0dduc131 uc2e4ud328");
+      setError(err instanceof Error ? err.message : "회사 생성 실패");
     } finally {
       setLoading(false);
     }
@@ -481,7 +481,7 @@ export function OnboardingWizard() {
       });
       setStep(3);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "uc5d0uc774uc804ud2b8 uc0dduc131 uc2e4ud328");
+      setError(err instanceof Error ? err.message : "에이전트 생성 실패");
     } finally {
       setLoading(false);
     }
@@ -595,7 +595,7 @@ export function OnboardingWizard() {
           : `/issues/${issueRef}`
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "uc791uc5c5 uc0dduc131 uc2e4ud328");
+      setError(err instanceof Error ? err.message : "작업 생성 실패");
     } finally {
       setLoading(false);
     }
@@ -650,10 +650,10 @@ export function OnboardingWizard() {
               <div className="flex items-center gap-0 mb-8 border-b border-border">
                 {(
                   [
-                    { step: 1 as Step, label: "ud68cuc0ac", icon: Building2 },
-                    { step: 2 as Step, label: "uc5d0uc774uc804ud2b8", icon: Bot },
-                    { step: 3 as Step, label: "uc791uc5c5", icon: ListTodo },
-                    { step: 4 as Step, label: "uc2dcuc791", icon: Rocket }
+                    { step: 1 as Step, label: "회사", icon: Building2 },
+                    { step: 2 as Step, label: "에이전트", icon: Bot },
+                    { step: 3 as Step, label: "작업", icon: ListTodo },
+                    { step: 4 as Step, label: "시작", icon: Rocket }
                   ] as const
                 ).map(({ step: s, label, icon: Icon }) => (
                   <button
@@ -719,7 +719,7 @@ export function OnboardingWizard() {
                     </label>
                     <textarea
                       className="w-full rounded-md border border-border bg-transparent px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-ring placeholder:text-muted-foreground/50 resize-none min-h-[60px]"
-                      placeholder="uc774 ud68cuc0acuac00 ub2ecuc131ud558ub824ub294 uac83uc740 ubb34uc5c7uc778uac00uc694?"
+                      placeholder="이 회사가 달성하려는 것은 무엇인가요?"
                       value={companyGoal}
                       onChange={(e) => setCompanyGoal(e.target.value)}
                     />
@@ -764,14 +764,14 @@ export function OnboardingWizard() {
                           value: "claude_local" as const,
                           label: "Claude Code",
                           icon: Sparkles,
-                          desc: "ub85cuceec Claude uc5d0uc774uc804ud2b8",
+                          desc: "로컬 Claude 에이전트",
                           recommended: true
                         },
                         {
                           value: "codex_local" as const,
                           label: "Codex",
                           icon: Code,
-                          desc: "ub85cuceec Codex uc5d0uc774uc804ud2b8",
+                          desc: "로컬 Codex 에이전트",
                           recommended: true
                         }
                       ].map((opt) => (
@@ -828,19 +828,19 @@ export function OnboardingWizard() {
                             value: "gemini_local" as const,
                             label: "Gemini CLI",
                             icon: Gem,
-                            desc: "ub85cuceec Gemini uc5d0uc774uc804ud2b8"
+                            desc: "로컬 Gemini 에이전트"
                           },
                           {
                             value: "opencode_local" as const,
                             label: "OpenCode",
                             icon: OpenCodeLogoIcon,
-                            desc: "ub85cuceec uba40ud2f0 uc81cuacf5uc790 uc5d0uc774uc804ud2b8"
+                            desc: "로컬 멀티 제공자 에이전트"
                           },
                           {
                             value: "pi_local" as const,
                             label: "Pi",
                             icon: Terminal,
-                            desc: "ub85cuceec Pi uc5d0uc774uc804ud2b8"
+                            desc: "로컬 Pi 에이전트"
                           },
                           {
                             value: "cursor" as const,
@@ -852,7 +852,7 @@ export function OnboardingWizard() {
                             value: "hermes_local" as const,
                             label: "Hermes Agent",
                             icon: HermesIcon,
-                            desc: "ub85cuceec uba40ud2f0 uc81cuacf5uc790 uc5d0uc774uc804ud2b8"
+                            desc: "로컬 멀티 제공자 에이전트"
                           },
                           {
                             value: "openclaw_gateway" as const,
@@ -952,7 +952,7 @@ export function OnboardingWizard() {
                           >
                             <input
                               className="w-full px-2 py-1.5 text-xs bg-transparent outline-none border-b border-border mb-1 placeholder:text-muted-foreground/50"
-                              placeholder="uac80uc0c9 models..."
+                              placeholder="검색 models..."
                               value={modelSearch}
                               onChange={(e) => setModelSearch(e.target.value)}
                               autoFocus

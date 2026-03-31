@@ -184,8 +184,8 @@ export function DesignGuide() {
     "This is an editable description. Click to edit it — the textarea auto-sizes to fit the content without layout shift."
   );
   const [filters, setFilters] = useState<FilterValue[]>([
-    { key: "status", label: "uc0c1ud0dc", value: "Active" },
-    { key: "priority", label: "uc6b0uc120uc21cuc704", value: "High" },
+    { key: "status", label: "상태", value: "Active" },
+    { key: "priority", label: "우선순위", value: "High" },
   ]);
 
   return (
@@ -397,7 +397,7 @@ export function DesignGuide() {
           <div className="flex items-center gap-2 flex-wrap">
             {[
               "active", "running", "paused", "idle", "archived", "planned",
-              "achieved", "completed", "failed", "timed_out", "succeeded", "error",
+              "achieved", "completed", "failed", "timed_out", "s쳮ded", "error",
               "pending_approval", "backlog", "todo", "in_progress", "in_review", "blocked",
               "done", "terminated", "cancelled", "pending", "revision_requested",
               "approved", "rejected",
@@ -618,7 +618,7 @@ export function DesignGuide() {
           <PopoverContent className="space-y-2">
             <p className="text-sm font-medium">Agent heartbeat</p>
             <p className="text-xs text-muted-foreground">
-              Last run succeeded 24s ago. Next timer run in 9m.
+              Last run s쳮ded 24s ago. Next timer run in 9m.
             </p>
             <Button size="xs">Wake now</Button>
           </PopoverContent>
@@ -638,7 +638,7 @@ export function DesignGuide() {
           <CollapsibleContent className="rounded-md border border-border p-3">
             <div className="space-y-2">
               <Label htmlFor="owner-filter">Owner</Label>
-              <Input id="owner-filter" placeholder="ud544ud130 by agent name" />
+              <Input id="owner-filter" placeholder="필터 by agent name" />
             </div>
           </CollapsibleContent>
         </Collapsible>
@@ -897,8 +897,8 @@ export function DesignGuide() {
             size="sm"
             onClick={() =>
               setFilters([
-                { key: "status", label: "uc0c1ud0dc", value: "Active" },
-                { key: "priority", label: "uc6b0uc120uc21cuc704", value: "High" },
+                { key: "status", label: "상태", value: "Active" },
+                { key: "priority", label: "우선순위", value: "High" },
               ])
             }
           >

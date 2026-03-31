@@ -69,7 +69,7 @@ export function ExecutionWorkspaceCloseDialog({
       pushToast({
         title: "Failed to close workspace",
         body: error instanceof Error ? error.message : "Unknown error",
-        tone: "uc624ub958",
+        tone: "오류",
       });
     },
   });
@@ -264,7 +264,7 @@ export function ExecutionWorkspaceCloseDialog({
             {currentStatus === "cleanup_failed" ? (
               <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-muted-foreground">
                 Cleanup previously failed on this workspace. Retrying close will rerun the cleanup flow and update the
-                workspace status if it succeeds.
+                workspace status if it s쳮ds.
               </div>
             ) : null}
 

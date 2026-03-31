@@ -6,11 +6,11 @@ interface CopyTextProps {
   /** What to display. Defaults to `text`. */
   children?: React.ReactNode;
   className?: string;
-  /** Tooltip message shown after copying. Default: "ubcf5uc0acub428!" */
+  /** Tooltip message shown after copying. Default: "복사됨!" */
   copiedLabel?: string;
 }
 
-export function CopyText({ text, children, className, copiedLabel = "ubcf5uc0acub428!" }: CopyTextProps) {
+export function CopyText({ text, children, className, copiedLabel = "복사됨!" }: CopyTextProps) {
   const [visible, setVisible] = useState(false);
   const [label, setLabel] = useState(copiedLabel);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);

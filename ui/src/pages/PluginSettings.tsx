@@ -115,8 +115,8 @@ export function PluginSettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "uc124uc815", href: "/instance/settings/heartbeats" },
-      { label: "ud50cub7ecuadf8uc778", href: "/instance/settings/plugins" },
+      { label: "설정", href: "/instance/settings/heartbeats" },
+      { label: "플러그인", href: "/instance/settings/plugins" },
       { label: plugin?.manifestJson?.displayName ?? plugin?.packageName ?? "Plugin Details" },
     ]);
   }, [selectedCompany?.name, setBreadcrumbs, companyPrefix, plugin]);
@@ -168,7 +168,7 @@ export function PluginSettings() {
           align="start"
           items={[
             { value: "configuration", label: "Configuration" },
-            { value: "status", label: "uc0c1ud0dc" },
+            { value: "status", label: "상태" },
           ]}
           value={activeTab}
           onValueChange={(value) => setActiveTab(value as "configuration" | "status")}
@@ -798,7 +798,7 @@ function formatTimestamp(epochMs: number): string {
  */
 function JobStatusDot({ status }: { status: string }) {
   const colorClass =
-    status === "success" || status === "succeeded"
+    status === "success" || status === "s쳮ded"
       ? "bg-green-500"
       : status === "failed"
         ? "bg-red-500"

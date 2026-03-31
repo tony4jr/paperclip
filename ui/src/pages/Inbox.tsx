@@ -78,7 +78,7 @@ function firstNonEmptyLine(value: string | null | undefined): string | null {
 }
 
 function runFailureMessage(run: HeartbeatRun): string {
-  return firstNonEmptyLine(run.error) ?? firstNonEmptyLine(run.stderrExcerpt) ?? "uc2e4ud589uc774 uc624ub958ub85c uc885ub8ccub418uc5c8uc2b5ub2c8ub2e4.";
+  return firstNonEmptyLine(run.error) ?? firstNonEmptyLine(run.stderrExcerpt) ?? "실행이 오류로 종료되었습니다.";
 }
 
 function approvalStatusLabel(status: Approval["status"]): string {
@@ -213,7 +213,7 @@ export function FailedRunInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   getSelectedUnreadButtonClass(selected),
                 )}
-                aria-label="uc77duc74cuc73cub85c ud45cuc2dc"
+                aria-label="읽음으로 표시"
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -279,14 +279,14 @@ export function FailedRunInboxRow({
             disabled={isRetrying}
           >
             <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            {isRetrying ? "uc7acuc2dcub3c4 uc911…" : "uc7acuc2dcub3c4"}
+            {isRetrying ? "재시도 중…" : "재시도"}
           </Button>
           {!showUnreadSlot && (
             <button
               type="button"
               onClick={onDismiss}
               className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover:opacity-100"
-              aria-label="ub2ebuae30"
+              aria-label="닫기"
             >
               <X className="h-4 w-4" />
             </button>
@@ -303,14 +303,14 @@ export function FailedRunInboxRow({
           disabled={isRetrying}
         >
           <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-          {isRetrying ? "uc7acuc2dcub3c4 uc911…" : "uc7acuc2dcub3c4"}
+          {isRetrying ? "재시도 중…" : "재시도"}
         </Button>
         {!showUnreadSlot && (
           <button
             type="button"
             onClick={onDismiss}
             className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label="ub2ebuae30"
+            aria-label="닫기"
           >
             <X className="h-4 w-4" />
           </button>
@@ -369,7 +369,7 @@ function ApprovalInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   getSelectedUnreadButtonClass(selected),
                 )}
-                aria-label="uc77duc74cuc73cub85c ud45cuc2dc"
+                aria-label="읽음으로 표시"
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -487,7 +487,7 @@ function JoinRequestInboxRow({
 }) {
   const label =
     joinRequest.requestType === "human"
-      ? "uc0acub78c ucc38uc5ec uc694uccad"
+      ? "사람 참여 요청"
       : `Agent join request${joinRequest.agentName ? `: ${joinRequest.agentName}` : ""}`;
   const showUnreadSlot = unreadState !== null;
   const showUnreadDot = unreadState === "visible" || unreadState === "fading";
@@ -508,7 +508,7 @@ function JoinRequestInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   getSelectedUnreadButtonClass(selected),
                 )}
-                aria-label="uc77duc74cuc73cub85c ud45cuc2dc"
+                aria-label="읽음으로 표시"
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -625,7 +625,7 @@ export function Inbox() {
   });
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "ubc1buc740ud568" }]);
+    setBreadcrumbs([{ label: "받은함" }]);
   }, [setBreadcrumbs]);
 
   useEffect(() => {
@@ -797,7 +797,7 @@ export function Inbox() {
       navigate(`/approvals/${id}?resolved=approved`);
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "uc2b9uc778uc5d0 uc2e4ud328ud588uc2b5ub2c8ub2e4");
+      setActionError(err instanceof Error ? err.message : "승인에 실패했습니다");
     },
   });
 
@@ -808,7 +808,7 @@ export function Inbox() {
       queryClient.invalidateQueries({ queryKey: queryKeys.approvals.list(selectedCompanyId!) });
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "uac70uc808uc5d0 uc2e4ud328ud588uc2b5ub2c8ub2e4");
+      setActionError(err instanceof Error ? err.message : "거절에 실패했습니다");
     },
   });
 
@@ -823,7 +823,7 @@ export function Inbox() {
       queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "ucc38uc5ec uc694uccad uc2b9uc778uc5d0 uc2e4ud328ud588uc2b5ub2c8ub2e4");
+      setActionError(err instanceof Error ? err.message : "참여 요청 승인에 실패했습니다");
     },
   });
 
@@ -836,7 +836,7 @@ export function Inbox() {
       queryClient.invalidateQueries({ queryKey: queryKeys.sidebarBadges(selectedCompanyId!) });
     },
     onError: (err) => {
-      setActionError(err instanceof Error ? err.message : "ucc38uc5ec uc694uccad uac70uc808uc5d0 uc2e4ud328ud588uc2b5ub2c8ub2e4");
+      setActionError(err instanceof Error ? err.message : "참여 요청 거절에 실패했습니다");
     },
   });
 
@@ -1173,7 +1173,7 @@ export function Inbox() {
   }, [selectedIndex]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={InboxIcon} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 inbox." />;
+    return <EmptyState icon={InboxIcon} message="보려면 회사를 선택하세요 inbox." />;
   }
 
   const hasRunFailures = failedRuns.length > 0;
@@ -1230,7 +1230,7 @@ export function Inbox() {
                 label: "Recent",
               },
               { value: "unread", label: "Unread" },
-              { value: "all", label: "uc804uccb4" },
+              { value: "all", label: "전체" },
             ]}
           />
         </Tabs>
@@ -1540,7 +1540,7 @@ export function Inbox() {
                     type="button"
                     onClick={() => dismiss("alert:agent-errors")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="ub2ebuae30"
+                    aria-label="닫기"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -1563,7 +1563,7 @@ export function Inbox() {
                     type="button"
                     onClick={() => dismiss("alert:budget")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="ub2ebuae30"
+                    aria-label="닫기"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

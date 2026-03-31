@@ -65,7 +65,7 @@ export function ApprovalDetail() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "uc2b9uc778", href: "/approvals" },
+      { label: "승인", href: "/approvals" },
       { label: approval?.id?.slice(0, 8) ?? approvalId ?? "Approval" },
     ]);
   }, [setBreadcrumbs, approval, approvalId]);
@@ -350,7 +350,7 @@ export function ApprovalDetail() {
         <Textarea
           value={commentBody}
           onChange={(e) => setCommentBody(e.target.value)}
-          placeholder="ub313uae00uc744 uc785ub825ud558uc138uc694..."
+          placeholder="댓글을 입력하세요..."
           rows={3}
         />
         <div className="flex justify-end">

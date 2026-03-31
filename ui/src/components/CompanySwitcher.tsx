@@ -13,9 +13,9 @@ import { Button } from "@/components/ui/button";
 
 function statusDotColor(status?: string): string {
   switch (status) {
-    case "ud65cuc131":
+    case "활성":
       return "bg-green-400";
-    case "uc77cuc2dcuc815uc9c0":
+    case "일시정지":
       return "bg-yellow-400";
     case "archived":
       return "bg-neutral-400";

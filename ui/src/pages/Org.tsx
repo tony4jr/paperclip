@@ -94,7 +94,7 @@ export function Org() {
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "uc870uc9c1ub3c4" }]);
+    setBreadcrumbs([{ label: "조직도" }]);
   }, [setBreadcrumbs]);
 
   const { data, isLoading, error } = useQuery({
@@ -104,7 +104,7 @@ export function Org() {
   });
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={GitBranch} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 org chart." />;
+    return <EmptyState icon={GitBranch} message="보려면 회사를 선택하세요 org chart." />;
   }
 
   if (isLoading) {
@@ -118,7 +118,7 @@ export function Org() {
       {data && data.length === 0 && (
         <EmptyState
           icon={GitBranch}
-          message="uc870uc9c1uc5d0 uc5d0uc774uc804ud2b8uac00 uc5c6uc2b5ub2c8ub2e4. uc5d0uc774uc804ud2b8ub97c uc0dduc131ud558uc5ec uc870uc9c1ub3c4ub97c ub9ccub4dcuc138uc694."
+          message="조직에 에이전트가 없습니다. 에이전트를 생성하여 조직도를 만드세요."
         />
       )}
 

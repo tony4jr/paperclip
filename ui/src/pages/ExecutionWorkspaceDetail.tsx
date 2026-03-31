@@ -289,7 +289,7 @@ export function ExecutionWorkspaceDetail() {
   useEffect(() => {
     if (!workspace) return;
     const crumbs = [
-      { label: "ud504ub85cuc81dud2b8", href: "/projects" },
+      { label: "프로젝트", href: "/projects" },
       ...(project ? [{ label: project.name, href: `/projects/${projectRef}` }] : []),
       ...(project ? [{ label: "Workspaces", href: `/projects/${projectRef}/workspaces` }] : []),
       { label: workspace.name },
@@ -598,7 +598,7 @@ export function ExecutionWorkspaceDetail() {
                 ) : workspace.projectWorkspaceId ? (
                   <MonoValue value={workspace.projectWorkspaceId} />
                 ) : (
-                  "uc5c6uc74c"
+                  "없음"
                 )}
               </DetailRow>
               <DetailRow label="Source issue">
@@ -609,7 +609,7 @@ export function ExecutionWorkspaceDetail() {
                 ) : workspace.sourceIssueId ? (
                   <MonoValue value={workspace.sourceIssueId} />
                 ) : (
-                  "uc5c6uc74c"
+                  "없음"
                 )}
               </DetailRow>
               <DetailRow label="Derived from">
@@ -620,7 +620,7 @@ export function ExecutionWorkspaceDetail() {
                 ) : workspace.derivedFromExecutionWorkspaceId ? (
                   <MonoValue value={workspace.derivedFromExecutionWorkspaceId} />
                 ) : (
-                  "uc5c6uc74c"
+                  "없음"
                 )}
               </DetailRow>
               <DetailRow label="Workspace ID">
@@ -635,10 +635,10 @@ export function ExecutionWorkspaceDetail() {
               </div>
               <Separator className="my-4" />
               <DetailRow label="Working dir">
-                {workspace.cwd ? <MonoValue value={workspace.cwd} copy /> : "uc5c6uc74c"}
+                {workspace.cwd ? <MonoValue value={workspace.cwd} copy /> : "없음"}
               </DetailRow>
               <DetailRow label="Provider ref">
-                {workspace.providerRef ? <MonoValue value={workspace.providerRef} copy /> : "uc5c6uc74c"}
+                {workspace.providerRef ? <MonoValue value={workspace.providerRef} copy /> : "없음"}
               </DetailRow>
               <DetailRow label="Repo URL">
                 {workspace.repoUrl && isSafeExternalUrl(workspace.repoUrl) ? (
@@ -654,14 +654,14 @@ export function ExecutionWorkspaceDetail() {
                 ) : workspace.repoUrl ? (
                   <MonoValue value={workspace.repoUrl} copy />
                 ) : (
-                  "uc5c6uc74c"
+                  "없음"
                 )}
               </DetailRow>
               <DetailRow label="Base ref">
-                {workspace.baseRef ? <MonoValue value={workspace.baseRef} copy /> : "uc5c6uc74c"}
+                {workspace.baseRef ? <MonoValue value={workspace.baseRef} copy /> : "없음"}
               </DetailRow>
               <DetailRow label="Branch">
-                {workspace.branchName ? <MonoValue value={workspace.branchName} copy /> : "uc5c6uc74c"}
+                {workspace.branchName ? <MonoValue value={workspace.branchName} copy /> : "없음"}
               </DetailRow>
               <DetailRow label="Opened">{formatDateTime(workspace.openedAt)}</DetailRow>
               <DetailRow label="Last used">{formatDateTime(workspace.lastUsedAt)}</DetailRow>

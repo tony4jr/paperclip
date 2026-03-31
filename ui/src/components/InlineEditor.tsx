@@ -187,17 +187,17 @@ export function InlineEditor({
           <span
             className={cn(
               "text-[11px] transition-opacity duration-150",
-              autosaveState === "uc624ub958" ? "text-destructive" : "text-muted-foreground",
-              autosaveState === "uc720ud734" ? "opacity-0" : "opacity-100",
+              autosaveState === "오류" ? "text-destructive" : "text-muted-foreground",
+              autosaveState === "유휴" ? "opacity-0" : "opacity-100",
             )}
           >
             {autosaveState === "saving"
-              ? "Autosaving..."
+              ? "자동 저장 중..."
               : autosaveState === "saved"
-                ? "Saved"
-                : autosaveState === "uc624ub958"
-                  ? "Could not save"
-                  : "Idle"}
+                ? "저장됨"
+                : autosaveState === "오류"
+                  ? "저장 실패"
+                  : "대기"}
           </span>
         </div>
       </div>

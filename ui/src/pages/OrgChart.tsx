@@ -164,7 +164,7 @@ export function OrgChart() {
   }, [agents]);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "uc870uc9c1ub3c4" }]);
+    setBreadcrumbs([{ label: "조직도" }]);
   }, [setBreadcrumbs]);
 
   // Layout computation
@@ -257,7 +257,7 @@ export function OrgChart() {
   }, [zoom, pan]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Network} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 the org chart." />;
+    return <EmptyState icon={Network} message="보려면 회사를 선택하세요 the org chart." />;
   }
 
   if (isLoading) {
@@ -265,7 +265,7 @@ export function OrgChart() {
   }
 
   if (orgTree && orgTree.length === 0) {
-    return <EmptyState icon={Network} message="No organizational hierarchy defined." />;
+    return <EmptyState icon={Network} message="정의된 조직 계층이 없습니다." />;
   }
 
   return (

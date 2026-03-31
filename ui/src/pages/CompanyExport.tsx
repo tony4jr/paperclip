@@ -454,7 +454,7 @@ function generateReadmeFromSelection(
     lines.push("|-------|------|------------|");
     for (const agent of agents) {
       const roleLabel = ROLE_LABELS[agent.role] ?? agent.role;
-      const reportsTo = agent.reportsToSlug ?? "\u2014";
+      const reportsTo = agent.reportsToSlug ?? "\—";
       lines.push(`| ${agent.name} | ${roleLabel} | ${reportsTo} |`);
     }
     lines.push("");
@@ -464,7 +464,7 @@ function generateReadmeFromSelection(
     lines.push("### Projects");
     lines.push("");
     for (const project of projects) {
-      const desc = project.description ? ` \u2014 ${project.description}` : "";
+      const desc = project.description ? ` \— ${project.description}` : "";
       lines.push(`- **${project.name}**${desc}`);
     }
     lines.push("");
@@ -672,7 +672,7 @@ export function CompanyExport() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "uc870uc9c1ub3c4", href: "/org" },
+      { label: "조직도", href: "/org" },
       { label: "Export" },
     ]);
   }, [setBreadcrumbs]);
@@ -981,7 +981,7 @@ export function CompanyExport() {
                 type="text"
                 value={treeSearch}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="uac80uc0c9 files..."
+                placeholder="검색 files..."
                 className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               />
             </div>

@@ -118,7 +118,7 @@ export function IssueRow({
                 "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                 selected ? "hover:bg-muted/80" : "hover:bg-blue-500/20",
               )}
-              aria-label="uc77duc74cuc73cub85c ud45cuc2dc"
+              aria-label="읽음으로 표시"
             >
               <span
                 className={cn(

@@ -364,7 +364,7 @@ export function CommentThread({
     if (providedMentions) return providedMentions;
     if (!agentMap) return [];
     return Array.from(agentMap.values())
-      .filter((a) => a.status !== "uc885ub8ccub428")
+      .filter((a) => a.status !== "종료됨")
       .map((a) => ({
         id: `agent:${a.id}`,
         name: a.name,
@@ -459,7 +459,7 @@ export function CommentThread({
 
   return (
     <div className="space-y-4">
-      <h3 className="text-sm font-semibold">Comments &amp; Runs ({timeline.length + queuedComments.length})</h3>
+      <h3 className="text-sm font-semibold">댓글 및 실행 ({timeline.length + queuedComments.length})</h3>
 
       {timeline.length > 0 ? (
         <TimelineList
@@ -552,7 +552,7 @@ export function CommentThread({
             <InlineEntitySelector
               value={reassignTarget}
               options={reassignOptions}
-              placeholder="ub2f4ub2f9uc790"
+              placeholder="담당자"
               noneLabel="No assignee"
               searchPlaceholder="Search assignees..."
               emptyMessage="No assignees found."

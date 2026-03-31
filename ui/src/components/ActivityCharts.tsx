@@ -61,19 +61,19 @@ export function ChartCard({ title, subtitle, children }: { title: string; subtit
 export function RunActivityChart({ runs }: { runs: HeartbeatRun[] }) {
   const days = getLast14Days();
 
-  const grouped = new Map<string, { succeeded: number; failed: number; other: number }>();
-  for (const day of days) grouped.set(day, { succeeded: 0, failed: 0, other: 0 });
+  const grouped = new Map<string, { s쳮ded: number; failed: number; other: number }>();
+  for (const day of days) grouped.set(day, { s쳮ded: 0, failed: 0, other: 0 });
   for (const run of runs) {
     const day = new Date(run.createdAt).toISOString().slice(0, 10);
     const entry = grouped.get(day);
     if (!entry) continue;
-    if (run.status === "succeeded") entry.succeeded++;
+    if (run.status === "s쳮ded") entry.s쳮ded++;
     else if (run.status === "failed" || run.status === "timed_out") entry.failed++;
     else entry.other++;
   }
 
-  const maxValue = Math.max(...Array.from(grouped.values()).map(v => v.succeeded + v.failed + v.other), 1);
-  const hasData = Array.from(grouped.values()).some(v => v.succeeded + v.failed + v.other > 0);
+  const maxValue = Math.max(...Array.from(grouped.values()).map(v => v.s쳮ded + v.failed + v.other), 1);
+  const hasData = Array.from(grouped.values()).some(v => v.s쳮ded + v.failed + v.other > 0);
 
   if (!hasData) return <p className="text-xs text-muted-foreground">No runs yet</p>;
 
@@ -82,13 +82,13 @@ export function RunActivityChart({ runs }: { runs: HeartbeatRun[] }) {
       <div className="flex items-end gap-[3px] h-20">
         {days.map(day => {
           const entry = grouped.get(day)!;
-          const total = entry.succeeded + entry.failed + entry.other;
+          const total = entry.s쳮ded + entry.failed + entry.other;
           const heightPct = (total / maxValue) * 100;
           return (
             <div key={day} className="flex-1 h-full flex flex-col justify-end" title={`${day}: ${total} runs`}>
               {total > 0 ? (
                 <div className="flex flex-col-reverse gap-px overflow-hidden" style={{ height: `${heightPct}%`, minHeight: 2 }}>
-                  {entry.succeeded > 0 && <div className="bg-emerald-500" style={{ flex: entry.succeeded }} />}
+                  {entry.s쳮ded > 0 && <div className="bg-emerald-500" style={{ flex: entry.s쳮ded }} />}
                   {entry.failed > 0 && <div className="bg-red-500" style={{ flex: entry.failed }} />}
                   {entry.other > 0 && <div className="bg-neutral-500" style={{ flex: entry.other }} />}
                 </div>
@@ -112,6 +112,7 @@ const priorityColors: Record<string, string> = {
 };
 
 const priorityOrder = ["critical", "high", "medium", "low"] as const;
+const priorityLabels: Record<string, string> = { critical: "긴급", high: "높음", medium: "보통", low: "낮음" };
 
 export function PriorityChart({ issues }: { issues: { priority: string; createdAt: Date }[] }) {
   const days = getLast14Days();
@@ -152,7 +153,7 @@ export function PriorityChart({ issues }: { issues: { priority: string; createdA
         })}
       </div>
       <DateLabels days={days} />
-      <ChartLegend items={priorityOrder.map(p => ({ color: priorityColors[p], label: p.charAt(0).toUpperCase() + p.slice(1) }))} />
+      <ChartLegend items={priorityOrder.map(p => ({ color: priorityColors[p], label: priorityLabels[p] ?? p }))} />
     </div>
   );
 }
@@ -168,13 +169,13 @@ const statusColors: Record<string, string> = {
 };
 
 const statusLabels: Record<string, string> = {
-  todo: "To Do",
-  in_progress: "uc9c4ud589 uc911",
-  in_review: "In Review",
-  done: "uc644ub8cc",
-  blocked: "ucc28ub2e8ub428",
-  cancelled: "ucde8uc18cub428",
-  backlog: "ubc31ub85cuadf8",
+  todo: "할 일",
+  in_progress: "진행 중",
+  in_review: "검토 중",
+  done: "완료",
+  blocked: "차단됨",
+  cancelled: "취소됨",
+  backlog: "백로그",
 };
 
 export function IssueStatusChart({ issues }: { issues: { status: string; createdAt: Date }[] }) {
@@ -226,14 +227,14 @@ export function IssueStatusChart({ issues }: { issues: { status: string; created
 
 export function SuccessRateChart({ runs }: { runs: HeartbeatRun[] }) {
   const days = getLast14Days();
-  const grouped = new Map<string, { succeeded: number; total: number }>();
-  for (const day of days) grouped.set(day, { succeeded: 0, total: 0 });
+  const grouped = new Map<string, { s쳮ded: number; total: number }>();
+  for (const day of days) grouped.set(day, { s쳮ded: 0, total: 0 });
   for (const run of runs) {
     const day = new Date(run.createdAt).toISOString().slice(0, 10);
     const entry = grouped.get(day);
     if (!entry) continue;
     entry.total++;
-    if (run.status === "succeeded") entry.succeeded++;
+    if (run.status === "s쳮ded") entry.s쳮ded++;
   }
 
   const hasData = Array.from(grouped.values()).some(v => v.total > 0);
@@ -244,10 +245,10 @@ export function SuccessRateChart({ runs }: { runs: HeartbeatRun[] }) {
       <div className="flex items-end gap-[3px] h-20">
         {days.map(day => {
           const entry = grouped.get(day)!;
-          const rate = entry.total > 0 ? entry.succeeded / entry.total : 0;
+          const rate = entry.total > 0 ? entry.s쳮ded / entry.total : 0;
           const color = entry.total === 0 ? undefined : rate >= 0.8 ? "#10b981" : rate >= 0.5 ? "#eab308" : "#ef4444";
           return (
-            <div key={day} className="flex-1 h-full flex flex-col justify-end" title={`${day}: ${entry.total > 0 ? Math.round(rate * 100) : 0}% (${entry.succeeded}/${entry.total})`}>
+            <div key={day} className="flex-1 h-full flex flex-col justify-end" title={`${day}: ${entry.total > 0 ? Math.round(rate * 100) : 0}% (${entry.s쳮ded}/${entry.total})`}>
               {entry.total > 0 ? (
                 <div style={{ height: `${rate * 100}%`, minHeight: 2, backgroundColor: color }} />
               ) : (

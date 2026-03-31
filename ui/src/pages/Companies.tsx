@@ -69,7 +69,7 @@ export function Companies() {
   });
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "ud68cuc0ac" }]);
+    setBreadcrumbs([{ label: "회사" }]);
   }, [setBreadcrumbs]);
 
   function startEdit(companyId: string, currentName: string) {
@@ -283,7 +283,7 @@ export function Companies() {
                       onClick={() => deleteMutation.mutate(company.id)}
                       disabled={deleteMutation.isPending}
                     >
-                      {deleteMutation.isPending ? "uc0aduc81c uc911…" : "Delete"}
+                      {deleteMutation.isPending ? "삭제 중…" : "Delete"}
                     </Button>
                   </div>
                 </div>

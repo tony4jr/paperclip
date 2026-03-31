@@ -53,7 +53,7 @@ export function SidebarAgents() {
 
   const visibleAgents = useMemo(() => {
     const filtered = (agents ?? []).filter(
-      (a: Agent) => a.status !== "uc885ub8ccub428"
+      (a: Agent) => a.status !== "종료됨"
     );
     return filtered;
   }, [agents]);

@@ -120,7 +120,7 @@ function usageNumber(usage: Record<string, unknown> | null, ...keys: string[]) {
 
 function truncate(text: string, max: number): string {
   if (text.length <= max) return text;
-  return text.slice(0, max - 1) + "\u2026";
+  return text.slice(0, max - 1) + "\…";
 }
 
 function isMarkdownFile(file: File) {
@@ -205,7 +205,7 @@ function ActorIdentity({ evt, agentMap }: { evt: ActivityEvent; agentMap: Map<st
   }
   if (evt.actorType === "system") return <Identity name="System" size="sm" />;
   if (evt.actorType === "user") return <Identity name="Board" size="sm" />;
-  return <Identity name={id || "uc54c uc218 uc5c6uc74c"} size="sm" />;
+  return <Identity name={id || "알 수 없음"} size="sm" />;
 }
 
 export function IssueDetail() {
@@ -292,7 +292,7 @@ export function IssueDetail() {
     [activeRun, liveRuns],
   );
   const sourceBreadcrumb = useMemo(
-    () => readIssueDetailBreadcrumb(location.state, location.search) ?? { label: "uc774uc288", href: "/issues" },
+    () => readIssueDetailBreadcrumb(location.state, location.search) ?? { label: "이슈", href: "/issues" },
     [location.state, location.search],
   );
 
@@ -397,7 +397,7 @@ export function IssueDetail() {
       options.push({ id: `agent:${agent.id}`, label: agent.name });
     }
     if (currentUserId) {
-      options.push({ id: `user:${currentUserId}`, label: "ub098" });
+      options.push({ id: `user:${currentUserId}`, label: "나" });
     }
     return options;
   }, [agents, currentUserId]);
@@ -605,8 +605,8 @@ export function IssueDetail() {
         queryClient.setQueryData(queryKeys.issues.detail(issueId!), context.previousIssue);
       }
       pushToast({
-        title: "ub313uae00 uc2e4ud328",
-        body: err instanceof Error ? err.message : "ub313uae00uc744 uac8cuc2dcud560 uc218 uc5c6uc2b5ub2c8ub2e4",
+        title: "댓글 실패",
+        body: err instanceof Error ? err.message : "댓글을 게시할 수 없습니다",
         tone: "error",
       });
     },
@@ -693,8 +693,8 @@ export function IssueDetail() {
         queryClient.setQueryData(queryKeys.issues.detail(issueId!), context.previousIssue);
       }
       pushToast({
-        title: "ub313uae00 uc2e4ud328",
-        body: err instanceof Error ? err.message : "ub313uae00uc744 uac8cuc2dcud560 uc218 uc5c6uc2b5ub2c8ub2e4",
+        title: "댓글 실패",
+        body: err instanceof Error ? err.message : "댓글을 게시할 수 없습니다",
         tone: "error",
       });
     },
@@ -709,15 +709,15 @@ export function IssueDetail() {
     onSuccess: () => {
       invalidateIssue();
       pushToast({
-        title: "uc911ub2e8 uc694uccadub428",
-        body: "ud65cuc131 uc2e4ud589uc774 uc911ub2e8ub418uc5b4 ub300uae30 uc911uc778 ub313uae00uc774 ub2e4uc74cuc5d0 uacc4uc18dub420 uc218 uc788uc2b5ub2c8ub2e4.",
+        title: "중단 요청됨",
+        body: "활성 실행이 중단되어 대기 중인 댓글이 다음에 계속될 수 있습니다.",
         tone: "success",
       });
     },
     onError: (err) => {
       pushToast({
-        title: "uc911ub2e8 uc2e4ud328",
-        body: err instanceof Error ? err.message : "ud65cuc131 uc2e4ud589uc744 uc911ub2e8ud560 uc218 uc5c6uc2b5ub2c8ub2e4",
+        title: "중단 실패",
+        body: err instanceof Error ? err.message : "활성 실행을 중단할 수 없습니다",
         tone: "error",
       });
     },
@@ -734,7 +734,7 @@ export function IssueDetail() {
       invalidateIssue();
     },
     onError: (err) => {
-      setAttachmentError(err instanceof Error ? err.message : "uc5c5ub85cub4dc uc2e4ud328");
+      setAttachmentError(err instanceof Error ? err.message : "업로드 실패");
     },
   });
 
@@ -770,7 +770,7 @@ export function IssueDetail() {
       invalidateIssue();
     },
     onError: (err) => {
-      setAttachmentError(err instanceof Error ? err.message : "uc0aduc81c uc2e4ud328");
+      setAttachmentError(err instanceof Error ? err.message : "삭제 실패");
     },
   });
 
@@ -820,7 +820,7 @@ export function IssueDetail() {
     const md = `# ${issue.identifier}: ${title}\n\n${body}`.trimEnd();
     await navigator.clipboard.writeText(md);
     setCopied(true);
-    pushToast({ title: "ud074ub9bdubcf4ub4dcuc5d0 ubcf5uc0acub428", tone: "success" });
+    pushToast({ title: "클립보드에 복사됨", tone: "success" });
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -883,10 +883,10 @@ export function IssueDetail() {
         )}
       >
         <Paperclip className="h-3.5 w-3.5 mr-1.5" />
-        {uploadAttachment.isPending || importMarkdownDocument.isPending ? "Uploading..." : (
+        {uploadAttachment.isPending || importMarkdownDocument.isPending ? "업로드 중..." : (
           <>
-            <span className="hidden sm:inline">Upload attachment</span>
-            <span className="sm:hidden">Upload</span>
+            <span className="hidden sm:inline">첨부파일 업로드</span>
+            <span className="sm:hidden">업로드</span>
           </>
         )}
       </Button>
@@ -996,7 +996,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="uc774uc288ub97c ub9c8ud06cub2e4uc6b4uc73cub85c ubcf5uc0ac"
+              title="이슈를 마크다운으로 복사"
             >
               {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
             </Button>
@@ -1004,7 +1004,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={() => setMobilePropsOpen(true)}
-              title="uc18duc131"
+              title="속성"
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -1015,7 +1015,7 @@ export function IssueDetail() {
               variant="ghost"
               size="icon-xs"
               onClick={copyIssueToClipboard}
-              title="uc774uc288ub97c ub9c8ud06cub2e4uc6b4uc73cub85c ubcf5uc0ac"
+              title="이슈를 마크다운으로 복사"
             >
               {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
             </Button>
@@ -1027,7 +1027,7 @@ export function IssueDetail() {
                 panelVisible ? "opacity-0 pointer-events-none w-0 overflow-hidden" : "opacity-100",
               )}
               onClick={() => setPanelVisible(true)}
-              title="uc18duc131 ubcf4uae30"
+              title="속성 보기"
             >
               <SlidersHorizontal className="h-4 w-4" />
             </Button>
@@ -1069,7 +1069,7 @@ export function IssueDetail() {
           onSave={(description) => updateIssue.mutateAsync({ description })}
           as="p"
           className="text-[15px] leading-7 text-foreground"
-          placeholder="uc124uba85uc744 ucd94uac00ud558uc138uc694..."
+          placeholder="설명을 추가하세요..."
           multiline
           mentions={mentionOptions}
           imageUploadHandler={async (file) => {
@@ -1177,7 +1177,7 @@ export function IssueDetail() {
                   className="text-muted-foreground hover:text-destructive"
                   onClick={() => deleteAttachment.mutate(attachment.id)}
                   disabled={deleteAttachment.isPending}
-                  title="ucca8ubd80ud30cuc77c uc0aduc81c"
+                  title="첨부파일 삭제"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -1213,15 +1213,15 @@ export function IssueDetail() {
         <TabsList variant="line" className="w-full justify-start gap-1">
           <TabsTrigger value="comments" className="gap-1.5">
             <MessageSquare className="h-3.5 w-3.5" />
-            Comments
+            댓글
           </TabsTrigger>
           <TabsTrigger value="subissues" className="gap-1.5">
             <ListTree className="h-3.5 w-3.5" />
-            Sub-issues
+            하위 이슈
           </TabsTrigger>
           <TabsTrigger value="activity" className="gap-1.5">
             <ActivityIcon className="h-3.5 w-3.5" />
-            Activity
+            활동
           </TabsTrigger>
           {issuePluginTabItems.map((item) => (
             <TabsTrigger key={item.value} value={item.value}>

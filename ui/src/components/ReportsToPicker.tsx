@@ -30,10 +30,10 @@ export function ReportsToPicker({
   const [open, setOpen] = useState(false);
   const exclude = new Set(excludeAgentIds);
   const rows = agents.filter(
-    (a) => a.status !== "uc885ub8ccub428" && !exclude.has(a.id),
+    (a) => a.status !== "종료됨" && !exclude.has(a.id),
   );
   const current = value ? agents.find((a) => a.id === value) : null;
-  const terminatedManager = current?.status === "uc885ub8ccub428";
+  const terminatedManager = current?.status === "종료됨";
   const unknownManager = Boolean(value && !current);
 
   return (

@@ -523,13 +523,13 @@ export function IssueDocumentsSection({
           {extraActions}
           <Button variant="outline" size="sm" onClick={beginNewDocument} className="shrink-0">
             <Plus className="mr-1.5 h-3.5 w-3.5" />
-            <span className="hidden sm:inline">New document</span>
-            <span className="sm:hidden">New</span>
+            <span className="hidden sm:inline">새 문서</span>
+            <span className="sm:hidden">새로</span>
           </Button>
         </div>
       ) : (
         <div className="flex items-center justify-between gap-2 min-w-0">
-          <h3 className="text-sm font-medium text-muted-foreground shrink-0">Documents</h3>
+          <h3 className="text-sm font-medium text-muted-foreground shrink-0">문서</h3>
           <div className="flex items-center gap-2 min-w-0">
             {extraActions}
             <Button variant="outline" size="sm" onClick={beginNewDocument} className="shrink-0">
@@ -834,7 +834,7 @@ export function IssueDocumentsSection({
                       className={`text-[11px] transition-opacity duration-150 ${
                         activeConflict
                           ? "text-amber-300"
-                          : autosaveState === "uc624ub958"
+                          : autosaveState === "오류"
                             ? "text-destructive"
                             : "text-muted-foreground"
                       } ${activeDraft ? "opacity-100" : "opacity-0"}`}
@@ -847,7 +847,7 @@ export function IssueDocumentsSection({
                               ? "Autosaving..."
                               : autosaveState === "saved"
                                 ? "Saved"
-                                : autosaveState === "uc624ub958"
+                                : autosaveState === "오류"
                                   ? "Could not save"
                                   : ""
                             : ""

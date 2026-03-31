@@ -15,7 +15,7 @@ import { useLiveRunTranscripts } from "./transcript/useLiveRunTranscripts";
 const MIN_DASHBOARD_RUNS = 4;
 
 function isRunActive(run: LiveRunForIssue): boolean {
-  return run.status === "queued" || run.status === "uc2e4ud589 uc911";
+  return run.status === "queued" || run.status === "실행 중";
 }
 
 interface ActiveAgentsPanelProps {
@@ -111,7 +111,7 @@ function AgentRunCard({
               <Identity name={run.agentName} size="sm" className="[&>span:last-child]:!text-[11px]" />
             </div>
             <div className="mt-2 flex items-center gap-2 text-[11px] text-muted-foreground">
-              <span>{isActive ? "Live now" : run.finishedAt ? `Finished ${relativeTime(run.finishedAt)}` : `Started ${relativeTime(run.createdAt)}`}</span>
+              <span>{isActive ? "실행 중" : run.finishedAt ? `완료 ${relativeTime(run.finishedAt)}` : `시작 ${relativeTime(run.createdAt)}`}</span>
             </div>
           </div>
 

@@ -76,7 +76,7 @@ export function Issues() {
   );
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "uc774uc288" }]);
+    setBreadcrumbs([{ label: "이슈" }]);
   }, [setBreadcrumbs]);
 
   const { data: issues, isLoading, error } = useQuery({
@@ -94,7 +94,7 @@ export function Issues() {
   });
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={CircleDot} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 issues." />;
+    return <EmptyState icon={CircleDot} message="보려면 회사를 선택하세요 issues." />;
   }
 
   return (

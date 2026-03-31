@@ -111,34 +111,34 @@ function FinanceSummaryCard({
   return (
     <Card>
       <CardHeader className="px-5 pt-5 pb-2">
-        <CardTitle className="text-base">Finance ledger</CardTitle>
+        <CardTitle className="text-base">재무 원장</CardTitle>
         <CardDescription>
-          Account-level charges that do not map to a single inference request.
+          단일 추론 요청에 매핑되지 않는 계정 수준 청구.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3 px-5 pb-5 pt-2 sm:grid-cols-2 xl:grid-cols-4">
         <MetricTile
-          label="uc9c0ucd9c"
+          label="지출"
           value={formatCents(debitCents)}
           subtitle={`${eventCount} total event${eventCount === 1 ? "" : "s"} in range`}
           icon={ArrowUpRight}
         />
         <MetricTile
-          label="ud06cub808ub527"
+          label="크레딧"
           value={formatCents(creditCents)}
-          subtitle="ud658ubd88, uc0c1uc1c4 ubc0f ud06cub808ub527 ubc18ud658"
+          subtitle="환불, 상쇄 및 크레딧 반환"
           icon={ArrowDownLeft}
         />
         <MetricTile
-          label="uc21cuc561"
+          label="순액"
           value={formatCents(netCents)}
-          subtitle="uc120ud0dd uae30uac04uc758 uc9c0ucd9c ub9c8uc774ub108uc2a4 ud06cub808ub527"
+          subtitle="선택 기간의 지출 마이너스 크레딧"
           icon={ReceiptText}
         />
         <MetricTile
-          label="ucd94uc815"
+          label="추정"
           value={formatCents(estimatedDebitCents)}
-          subtitle="uc544uc9c1 uccaduad6cuc11c ud655uc815ub418uc9c0 uc54auc740 ucd94uc815 uc9c0ucd9c"
+          subtitle="아직 청구서 확정되지 않은 추정 지출"
           icon={Coins}
         />
       </CardContent>
@@ -168,7 +168,7 @@ export function Costs() {
   } = useDateRange();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "ube44uc6a9" }]);
+    setBreadcrumbs([{ label: "비용" }]);
   }, [setBreadcrumbs]);
 
   const [today, setToday] = useState(() => new Date().toDateString());
@@ -529,7 +529,7 @@ export function Costs() {
   }), [budgetPolicies]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={DollarSign} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 costs." />;
+    return <EmptyState icon={DollarSign} message="보려면 회사를 선택하세요 costs." />;
   }
 
   const showCustomPrompt = preset === "custom" && !customReady;
@@ -541,9 +541,9 @@ export function Costs() {
       <div className="space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-                <h1 className="text-3xl font-semibold tracking-tight">Costs</h1>
+                <h1 className="text-3xl font-semibold tracking-tight">비용</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                  Inference spend, platform fees, credits, and live quota windows.
+                  추론 비용, 플랫폼 수수료, 크레딧 및 실시간 할당량 현황.
                 </p>
             </div>
 
@@ -569,7 +569,7 @@ export function Costs() {
                 onChange={(event) => setCustomFrom(event.target.value)}
                 className="h-9 rounded-md border border-input bg-background px-3 text-sm text-foreground"
               />
-              <span className="text-sm text-muted-foreground">to</span>
+              <span className="text-sm text-muted-foreground">~</span>
               <input
                 type="date"
                 value={customTo}
@@ -581,37 +581,37 @@ export function Costs() {
 
           <div className="grid gap-3 lg:grid-cols-4">
             <MetricTile
-              label="AI ucd94ub860 ube44uc6a9"
+              label="AI 추론 비용"
               value={formatCents(spendData?.summary.spendCents ?? 0)}
-              subtitle={`${formatTokens(inferenceTokenTotal)} tokens across request-scoped events`}
+              subtitle={`${formatTokens(inferenceTokenTotal)} 토큰 (요청 범위 이벤트)`}
               icon={DollarSign}
             />
             <MetricTile
-              label="uc608uc0b0"
+              label="예산"
               value={activeBudgetIncidents.length > 0 ? String(activeBudgetIncidents.length) : (
                 spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
                   ? `${spendData.summary.utilizationPercent}%`
-                  : "uc5f4ub9bc"
+                  : "열림"
               )}
               subtitle={
                 activeBudgetIncidents.length > 0
-                  ? `${budgetData?.pausedAgentCount ?? 0} agents paused · ${budgetData?.pausedProjectCount ?? 0} projects paused`
+                  ? `에이전트 ${budgetData?.pausedAgentCount ?? 0}개 일시정지 · 프로젝트 ${budgetData?.pausedProjectCount ?? 0}개 일시정지`
                   : spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
                     ? `${formatCents(spendData.summary.spendCents)} of ${formatCents(spendData.summary.budgetCents)}`
-                    : "uc6d4uac04 ud55cub3c4 ubbf8uc124uc815"
+                    : "월간 한도 미설정"
               }
               icon={Coins}
             />
             <MetricTile
-              label="uc7acubb34 uc21cuc561"
+              label="재무 순액"
               value={formatCents(financeData?.summary.netCents ?? 0)}
-              subtitle={`${formatCents(financeData?.summary.debitCents ?? 0)} debits · ${formatCents(financeData?.summary.creditCents ?? 0)} credits`}
+              subtitle={`${formatCents(financeData?.summary.debitCents ?? 0)} 지출 · ${formatCents(financeData?.summary.creditCents ?? 0)} 크레딧`}
               icon={ReceiptText}
             />
             <MetricTile
-              label="uc7acubb34 uc774ubca4ud2b8"
+              label="재무 이벤트"
               value={String(financeData?.summary.eventCount ?? 0)}
-              subtitle={`${formatCents(financeData?.summary.estimatedDebitCents ?? 0)} estimated in range`}
+              subtitle={`${formatCents(financeData?.summary.estimatedDebitCents ?? 0)} 기간 내 추정`}
               icon={ArrowUpRight}
             />
           </div>
@@ -619,16 +619,16 @@ export function Costs() {
 
       <Tabs value={mainTab} onValueChange={(value) => setMainTab(value as typeof mainTab)}>
         <TabsList variant="line" className="justify-start">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="budgets">Budgets</TabsTrigger>
-          <TabsTrigger value="providers">Providers</TabsTrigger>
-          <TabsTrigger value="billers">Billers</TabsTrigger>
-          <TabsTrigger value="finance">Finance</TabsTrigger>
+          <TabsTrigger value="overview">개요</TabsTrigger>
+          <TabsTrigger value="budgets">예산</TabsTrigger>
+          <TabsTrigger value="providers">제공업체</TabsTrigger>
+          <TabsTrigger value="billers">청구처</TabsTrigger>
+          <TabsTrigger value="finance">재무</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-4 space-y-4">
           {showCustomPrompt ? (
-            <p className="text-sm text-muted-foreground">Select a start and end date to load data.</p>
+            <p className="text-sm text-muted-foreground">시작일과 종료일을 선택하여 데이터를 불러오세요.</p>
           ) : showOverviewLoading ? (
             <PageSkeleton variant="costs" />
           ) : overviewError ? (
@@ -657,9 +657,9 @@ export function Costs() {
               <div className="grid gap-4 xl:grid-cols-[1.3fr,1fr]">
                 <Card>
                   <CardHeader className="px-5 pt-5 pb-2">
-                    <CardTitle className="text-base">Inference ledger</CardTitle>
+                    <CardTitle className="text-base">추론 원장</CardTitle>
                     <CardDescription>
-                      Request-scoped inference spend for the selected period.
+                      선택한 기간의 요청 범위 추론 비용.
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4 px-5 pb-5 pt-2">
@@ -670,12 +670,12 @@ export function Costs() {
                         </div>
                         <div className="mt-1 text-sm text-muted-foreground">
                           {spendData?.summary.budgetCents && spendData.summary.budgetCents > 0
-                            ? `Budget ${formatCents(spendData.summary.budgetCents)}`
-                            : "ubb34uc81cud55c uc608uc0b0"}
+                            ? `예산 ${formatCents(spendData.summary.budgetCents)}`
+                            : "무제한 예산"}
                         </div>
                       </div>
                       <div className="border border-border px-4 py-3 text-right">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">usage</div>
+                        <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">사용량</div>
                         <div className="mt-1 text-lg font-medium tabular-nums">
                           {formatTokens(inferenceTokenTotal)}
                         </div>
@@ -950,7 +950,7 @@ export function Costs() {
 
         <TabsContent value="providers" className="mt-4 space-y-4">
           {showCustomPrompt ? (
-            <p className="text-sm text-muted-foreground">Select a start and end date to load data.</p>
+            <p className="text-sm text-muted-foreground">시작일과 종료일을 선택하여 데이터를 불러오세요.</p>
           ) : (
             <>
               <Tabs value={effectiveProvider} onValueChange={setActiveProvider}>
@@ -1005,7 +1005,7 @@ export function Costs() {
 
         <TabsContent value="billers" className="mt-4 space-y-4">
           {showCustomPrompt ? (
-            <p className="text-sm text-muted-foreground">Select a start and end date to load data.</p>
+            <p className="text-sm text-muted-foreground">시작일과 종료일을 선택하여 데이터를 불러오세요.</p>
           ) : (
             <>
               <Tabs value={effectiveBiller} onValueChange={setActiveBiller}>
@@ -1058,7 +1058,7 @@ export function Costs() {
 
         <TabsContent value="finance" className="mt-4 space-y-4">
           {showCustomPrompt ? (
-            <p className="text-sm text-muted-foreground">Select a start and end date to load data.</p>
+            <p className="text-sm text-muted-foreground">시작일과 종료일을 선택하여 데이터를 불러오세요.</p>
           ) : financeLoading ? (
             <PageSkeleton variant="costs" />
           ) : financeError ? (

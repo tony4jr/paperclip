@@ -14,7 +14,7 @@ export function InstanceGeneralSettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: "Instance Settings" },
-      { label: "uc77cubc18" },
+      { label: "일반" },
     ]);
   }, [setBreadcrumbs]);
 

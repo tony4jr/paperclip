@@ -128,7 +128,7 @@ export function CompanySettings() {
     },
     onError: (err) => {
       setInviteError(
-        err instanceof Error ? err.message : "ucd08ub300 uc0dduc131 uc2e4ud328"
+        err instanceof Error ? err.message : "초대 생성 실패"
       );
     }
   });
@@ -200,7 +200,7 @@ export function CompanySettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "uc124uc815" }
+      { label: "설정" }
     ]);
   }, [setBreadcrumbs, selectedCompany?.name]);
 
@@ -230,10 +230,10 @@ export function CompanySettings() {
       {/* General */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          General
+          일반
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
-          <Field label="ud68cuc0ac uc774ub984" hint="ud68cuc0acuc758 ud45cuc2dc uc774ub984uc785ub2c8ub2e4.">
+          <Field label="회사 이름" hint="회사의 표시 이름입니다.">
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
@@ -242,14 +242,14 @@ export function CompanySettings() {
             />
           </Field>
           <Field
-            label="uc124uba85"
-            hint="ud68cuc0ac ud504ub85cud544uc5d0 ud45cuc2dcub418ub294 uc120ud0dduc801 uc124uba85uc785ub2c8ub2e4."
+            label="설명"
+            hint="회사 프로필에 표시되는 선택적 설명입니다."
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
               value={description}
-              placeholder="ud68cuc0ac uc124uba85 (uc120ud0dduc0acud56d)"
+              placeholder="회사 설명 (선택사항)"
               onChange={(e) => setDescription(e.target.value)}
             />
           </Field>
@@ -259,7 +259,7 @@ export function CompanySettings() {
       {/* Appearance */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Appearance
+          외관
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
           <div className="flex items-start gap-4">
@@ -273,8 +273,8 @@ export function CompanySettings() {
             </div>
             <div className="flex-1 space-y-3">
               <Field
-                label="ub85cuace0"
-                hint="PNG, JPEG, WEBP, GIF ub610ub294 SVG ub85cuace0 uc774ubbf8uc9c0ub97c uc5c5ub85cub4dcud558uc138uc694."
+                label="로고"
+                hint="PNG, JPEG, WEBP, GIF 또는 SVG 로고 이미지를 업로드하세요."
               >
                 <div className="space-y-2">
                   <input
@@ -291,7 +291,7 @@ export function CompanySettings() {
                         onClick={handleClearLogo}
                         disabled={clearLogoMutation.isPending}
                       >
-                        {clearLogoMutation.isPending ? "uc81cuac70 uc911..." : "ub85cuace0 uc81cuac70"}
+                        {clearLogoMutation.isPending ? "제거 중..." : "로고 제거"}
                       </Button>
                     </div>
                   )}
@@ -300,7 +300,7 @@ export function CompanySettings() {
                       {logoUploadError ??
                         (logoUploadMutation.error instanceof Error
                           ? logoUploadMutation.error.message
-                          : "ub85cuace0 uc5c5ub85cub4dc uc2e4ud328")}
+                          : "로고 업로드 실패")}
                     </span>
                   )}
                   {clearLogoMutation.isError && (
@@ -309,13 +309,13 @@ export function CompanySettings() {
                     </span>
                   )}
                   {logoUploadMutation.isPending && (
-                    <span className="text-xs text-muted-foreground">Uploading logo...</span>
+                    <span className="text-xs text-muted-foreground">로고 업로드 중...</span>
                   )}
                 </div>
               </Field>
               <Field
-                label="ube0cub79cub4dc uc0c9uc0c1"
-                hint="ud68cuc0ac uc544uc774ucf58uc758 uc0c9uc0c1uc744 uc124uc815ud569ub2c8ub2e4. ube44uc6ccub450uba74 uc790ub3d9 uc0dduc131ub429ub2c8ub2e4."
+                label="브랜드 색상"
+                hint="회사 아이콘의 색상을 설정합니다. 비워두면 자동 생성됩니다."
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -333,7 +333,7 @@ export function CompanySettings() {
                         setBrandColor(v);
                       }
                     }}
-                    placeholder="uc790ub3d9"
+                    placeholder="자동"
                     className="w-28 rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm font-mono outline-none"
                   />
                   {brandColor && (
@@ -343,7 +343,7 @@ export function CompanySettings() {
                       onClick={() => setBrandColor("")}
                       className="text-xs text-muted-foreground"
                     >
-                      Clear
+                      초기화
                     </Button>
                   )}
                 </div>
@@ -361,16 +361,16 @@ export function CompanySettings() {
             onClick={handleSaveGeneral}
             disabled={generalMutation.isPending || !companyName.trim()}
           >
-            {generalMutation.isPending ? "uc800uc7a5 uc911..." : "ubcc0uacbduc0acud56d uc800uc7a5"}
+            {generalMutation.isPending ? "저장 중..." : "변경사항 저장"}
           </Button>
           {generalMutation.isSuccess && (
-            <span className="text-xs text-muted-foreground">Saved</span>
+            <span className="text-xs text-muted-foreground">저장됨</span>
           )}
           {generalMutation.isError && (
             <span className="text-xs text-destructive">
               {generalMutation.error instanceof Error
                   ? generalMutation.error.message
-                  : "uc800uc7a5 uc2e4ud328"}
+                  : "저장 실패"}
             </span>
           )}
         </div>
@@ -379,12 +379,12 @@ export function CompanySettings() {
       {/* Hiring */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Hiring
+          채용
         </div>
         <div className="rounded-md border border-border px-4 py-3">
           <ToggleField
-            label="uc0c8 ucc44uc6a9uc5d0 ubcf4ub4dc uc2b9uc778 ud544uc694"
-            hint="uc0c8 uc5d0uc774uc804ud2b8 ucc44uc6a9uc740 ubcf4ub4dc uc2b9uc778 uc804uae4cuc9c0 ub300uae30 uc0c1ud0dcub85c uc720uc9c0ub429ub2c8ub2e4."
+            label="새 채용에 보드 승인 필요"
+            hint="새 에이전트 채용은 보드 승인 전까지 대기 상태로 유지됩니다."
             checked={!!selectedCompany.requireBoardApprovalForNewAgents}
             onChange={(v) => settingsMutation.mutate(v)}
           />
@@ -394,14 +394,14 @@ export function CompanySettings() {
       {/* Invites */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Invites
+          초대
         </div>
         <div className="space-y-3 rounded-md border border-border px-4 py-4">
           <div className="flex items-center gap-1.5">
             <span className="text-xs text-muted-foreground">
-              Generate an OpenClaw agent invite snippet.
+              OpenClaw 에이전트 초대 스니펫을 생성합니다.
             </span>
-            <HintIcon text="Creates a short-lived OpenClaw agent invite and renders a copy-ready prompt." />
+            <HintIcon text="단기 유효 OpenClaw 에이전트 초대를 생성하고 복사 가능한 프롬프트를 표시합니다." />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -410,8 +410,8 @@ export function CompanySettings() {
               disabled={inviteMutation.isPending}
             >
               {inviteMutation.isPending
-                ? "uc0dduc131 uc911..."
-                : "OpenClaw ucd08ub300 ud504ub86cud504ud2b8 uc0dduc131"}
+                ? "생성 중..."
+                : "OpenClaw 초대 프롬프트 생성"}
             </Button>
           </div>
           {inviteError && (
@@ -421,7 +421,7 @@ export function CompanySettings() {
             <div className="rounded-md border border-border bg-muted/30 p-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="text-xs text-muted-foreground">
-                  OpenClaw Invite Prompt
+                  OpenClaw 초대 프롬프트
                 </div>
                 {snippetCopied && (
                   <span
@@ -429,7 +429,7 @@ export function CompanySettings() {
                     className="flex items-center gap-1 text-xs text-green-600 animate-pulse"
                   >
                     <Check className="h-3 w-3" />
-                    Copied
+                    복사됨
                   </span>
                 )}
               </div>
@@ -454,7 +454,7 @@ export function CompanySettings() {
                       }
                     }}
                   >
-                    {snippetCopied ? "uc2a4ub2c8ud3ab ubcf5uc0acub428" : "uc2a4ub2c8ud3ab ubcf5uc0ac"}
+                    {snippetCopied ? "스니펫 복사됨" : "스니펫 복사"}
                   </Button>
                 </div>
               </div>
@@ -466,24 +466,24 @@ export function CompanySettings() {
       {/* Import / Export */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Company Packages
+          회사 패키지
         </div>
         <div className="rounded-md border border-border px-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Import and export have moved to dedicated pages accessible from the{" "}
-            <a href="/org" className="underline hover:text-foreground">Org Chart</a> header.
+            가져오기 및 내보내기는{" "}
+            <a href="/org" className="underline hover:text-foreground">조직도</a> 헤더의 전용 페이지로 이동했습니다.
           </p>
           <div className="mt-3 flex items-center gap-2">
             <Button size="sm" variant="outline" asChild>
               <a href="/company/export">
                 <Download className="mr-1.5 h-3.5 w-3.5" />
-                Export
+                내보내기
               </a>
             </Button>
             <Button size="sm" variant="outline" asChild>
               <a href="/company/import">
                 <Upload className="mr-1.5 h-3.5 w-3.5" />
-                Import
+                가져오기
               </a>
             </Button>
           </div>
@@ -493,12 +493,11 @@ export function CompanySettings() {
       {/* Danger Zone */}
       <div className="space-y-4">
         <div className="text-xs font-medium text-destructive uppercase tracking-wide">
-          Danger Zone
+          위험 구역
         </div>
         <div className="space-y-3 rounded-md border border-destructive/40 bg-destructive/5 px-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Archive this company to hide it from the sidebar. This persists in
-            the database.
+            이 회사를 삭제합니다. 사이드바에서 숨겨지며 데이터베이스에는 유지됩니다.
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -511,7 +510,7 @@ export function CompanySettings() {
               onClick={() => {
                 if (!selectedCompanyId) return;
                 const confirmed = window.confirm(
-                  `Archive company "${selectedCompany.name}"? It will be hidden from the sidebar.`
+                  `"${selectedCompany.name}" 회사를 삭제하시겠습니까? 사이드바에서 숨겨집니다.`
                 );
                 if (!confirmed) return;
                 const nextCompanyId =
@@ -527,16 +526,16 @@ export function CompanySettings() {
               }}
             >
               {archiveMutation.isPending
-                ? "ubcf4uad00 uc911..."
+                ? "삭제 중..."
                 : selectedCompany.status === "archived"
-                ? "uc774ubbf8 ubcf4uad00ub428"
-                : "ud68cuc0ac ubcf4uad00"}
+                ? "이미 삭제됨"
+                : "회사 삭제"}
             </Button>
             {archiveMutation.isError && (
               <span className="text-xs text-destructive">
                 {archiveMutation.error instanceof Error
                   ? archiveMutation.error.message
-                  : "ud68cuc0ac ubcf4uad00 uc2e4ud328"}
+                  : "회사 삭제 실패"}
               </span>
             )}
           </div>

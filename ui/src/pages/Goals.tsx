@@ -17,7 +17,7 @@ export function Goals() {
   const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "ubaa9ud45c" }]);
+    setBreadcrumbs([{ label: "목표" }]);
   }, [setBreadcrumbs]);
 
   const { data: goals, isLoading, error } = useQuery({
@@ -27,7 +27,7 @@ export function Goals() {
   });
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Target} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 goals." />;
+    return <EmptyState icon={Target} message="보려면 회사를 선택하세요 goals." />;
   }
 
   if (isLoading) {
@@ -41,8 +41,8 @@ export function Goals() {
       {goals && goals.length === 0 && (
         <EmptyState
           icon={Target}
-          message="uc544uc9c1 ubaa9ud45cuac00 uc5c6uc2b5ub2c8ub2e4."
-          action="ubaa9ud45c ucd94uac00"
+          message="아직 목표가 없습니다."
+          action="목표 추가"
           onAction={() => openNewGoal()}
         />
       )}

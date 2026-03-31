@@ -27,7 +27,7 @@ export function Activity() {
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "ud65cub3d9" }]);
+    setBreadcrumbs([{ label: "활동" }]);
   }, [setBreadcrumbs]);
 
   const { data, isLoading, error } = useQuery({
@@ -82,7 +82,7 @@ export function Activity() {
   }, [issues]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={History} message=""ubcf4ub824uba74 ud68cuc0acub97c uc120ud0ddud558uc138uc694 activity." />;
+    return <EmptyState icon={History} message="보려면 회사를 선택하세요 activity." />;
   }
 
   if (isLoading) {
@@ -103,10 +103,10 @@ export function Activity() {
       <div className="flex items-center justify-end">
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-[140px] h-8 text-xs">
-            <SelectValue placeholder="ud544ud130 by type" />
+            <SelectValue placeholder="유형별 필터" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All types</SelectItem>
+            <SelectItem value="all">전체 유형</SelectItem>
             {entityTypes.map((type) => (
               <SelectItem key={type} value={type}>
                 {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -119,7 +119,7 @@ export function Activity() {
       {error && <p className="text-sm text-destructive">{error.message}</p>}
 
       {filtered && filtered.length === 0 && (
-        <EmptyState icon={History} message="uc544uc9c1 ud65cub3d9uc774 uc5c6uc2b5ub2c8ub2e4." />
+        <EmptyState icon={History} message="아직 활동이 없습니다." />
       )}
 
       {filtered && filtered.length > 0 && (

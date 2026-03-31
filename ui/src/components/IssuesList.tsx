@@ -63,10 +63,10 @@ const defaultViewState: IssueViewState = {
 };
 
 const quickFilterPresets = [
-  { label: "uc804uccb4", statuses: [] as string[] },
-  { label: "ud65cuc131", statuses: ["todo", "in_progress", "in_review", "blocked"] },
-  { label: "ubc31ub85cuadf8", statuses: ["backlog"] },
-  { label: "uc644ub8cc", statuses: ["done", "cancelled"] },
+  { label: "전체", statuses: [] as string[] },
+  { label: "활성", statuses: ["todo", "in_progress", "in_review", "blocked"] },
+  { label: "백로그", statuses: ["backlog"] },
+  { label: "완료", statuses: ["done", "cancelled"] },
 ];
 const ISSUE_SEARCH_COMMIT_DELAY_MS = 150;
 
@@ -205,7 +205,7 @@ function IssuesSearchInput({ initialValue, onValueCommitted }: IssuesSearchInput
       <Input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        placeholder="uac80uc0c9 issues..."
+        placeholder="검색 issues..."
         className="pl-7 text-xs sm:text-sm"
         aria-label="Search issues"
       />
@@ -335,7 +335,7 @@ export function IssuesList({
       key,
       label:
         key === "__unassigned"
-          ? "ubbf8ubc30uc815"
+          ? "미배정"
           : key.startsWith("__user:")
             ? (formatAssigneeUserLabel(key.slice("__user:".length), currentUserId) ?? "User")
             : (agentName(key) ?? key.slice(0, 8)),
@@ -579,8 +579,8 @@ export function IssuesList({
               <PopoverContent align="end" className="w-48 p-0">
                 <div className="p-2 space-y-0.5">
                   {([
-                    ["status", "uc0c1ud0dc"],
-                    ["priority", "uc6b0uc120uc21cuc704"],
+                    ["status", "상태"],
+                    ["priority", "우선순위"],
                     ["title", "Title"],
                     ["created", "Created"],
                     ["updated", "Updated"],
@@ -623,10 +623,10 @@ export function IssuesList({
               <PopoverContent align="end" className="w-44 p-0">
                 <div className="p-2 space-y-0.5">
                   {([
-                    ["status", "uc0c1ud0dc"],
-                    ["priority", "uc6b0uc120uc21cuc704"],
-                    ["assignee", "ub2f4ub2f9uc790"],
-                    ["none", "uc5c6uc74c"],
+                    ["status", "상태"],
+                    ["priority", "우선순위"],
+                    ["assignee", "담당자"],
+                    ["none", "없음"],
                   ] as const).map(([value, label]) => (
                     <button
                       key={value}
@@ -653,7 +653,7 @@ export function IssuesList({
         <EmptyState
           icon={CircleDot}
           message="No issues match the current filters or search."
-          action="uc774uc288 uc0dduc131"
+          action="이슈 생성"
           onAction={() => openNewIssue(newIssueDefaults())}
         />
       )}
@@ -813,7 +813,7 @@ export function IssuesList({
                         >
                           <input
                             className="mb-1 w-full border-b border-border bg-transparent px-2 py-1.5 text-xs outline-none placeholder:text-muted-foreground/50"
-                            placeholder="uac80uc0c9 assignees..."
+                            placeholder="검색 assignees..."
                             value={assigneeSearch}
                             onChange={(e) => setAssigneeSearch(e.target.value)}
                             autoFocus
